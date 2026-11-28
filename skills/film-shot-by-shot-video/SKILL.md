@@ -1,18 +1,18 @@
 ---
 name: "film-shot-by-shot-video"
-description: "把一段电影拉片做成视频和拉片笔记：真实镜头边界检测，逐镜写景别、镜头运动、布光、色调、剧情、表演、声音、分析注释；景别等四项直接标在原片画面上（人物轮廓 + 光源/主色指引线），下方是拉片面板，另出 Markdown 拉片笔记。用户要视频版拉片、拉片视频、小红书拉片时使用；只要图文报告用 film-shot-by-shot-breakdown。"
+description: "把一段电影拉片做成视频和拉片笔记：景别、镜头运动、布光、色调直接标在原片画面上，下方是剧情、表演、声音、分析注释面板，另出 Markdown 笔记。要视频版拉片、小红书拉片视频时使用。"
 ---
 
 # 视频拉片 SKILL（film-shot-by-shot-video）
 
 > 适用场景：用户指定一部片子和一段时间码（通常 10–20 分钟），要一条可以直接发小红书的**拉片视频**，外加一份**拉片笔记**。
-> 镜头检测这一步和图文版 [`film-shot-by-shot-breakdown`](../film-shot-by-shot-breakdown/SKILL.md) 同源，那份 SKILL 的「踩坑清单」同样适用，建议先读。
+> 镜头检测这一步和图文版 film-shot-by-shot-breakdown 同源，那份 SKILL 的「踩坑清单」同样适用，建议先读。只要图文报告时用图文版。
 
 一句话：**用户电脑分段转码 → 云端截帧 + 三路镜头检测 + 目视核验 → 硬字幕分段 OCR 并人工校对 → 声音事件分类 → 逐镜写 8 个字段 → 逐帧人像分割 + 光源/主色锚点 → Python 逐帧合成，交给 ffmpeg 编码 → 导出 Markdown 笔记**。
 
 首个案例：李沧东《可能的爱》（2026）1:39:24–1:55:52，16分28秒，56 个镜头。成片 1080×1096，约 220MB。
 
-脚本和案例数据在 GitHub：[Henglu1129/ai-film-set-reconstruction](https://github.com/Henglu1129/ai-film-set-reconstruction) 的 `skills/film-shot-by-shot-video/`。如果当前环境里只有这份 SKILL.md、没有 `scripts/` 目录，先从仓库取脚本（GitHub 在白名单内），再按下面的步骤跑。
+脚本和案例数据在 GitHub：[Henglu1129/ai-film-set-reconstruction](https://github.com/Henglu1129/ai-film-set-reconstruction) 的 `skills/film-shot-by-shot-video/`。如果当前环境里只有这份 SKILL.md、没有 `scripts/` 目录，先从仓库取脚本，再按下面的步骤跑。
 
 ---
 
@@ -24,7 +24,7 @@ description: "把一段电影拉片做成视频和拉片笔记：真实镜头边
 |---|---|
 | 顶部 0–104px | 左：一行标题「AI 逐镜拉片」（琥珀色）+「导演《片名 英文名》」；下面一行灰字「N个镜头 · M分S秒 · 原片起–止」。右上角固定：「镜号 XX」（琥珀色）+ 时间码「起 → 止」 |
 | 原片 1080×608 | 原片画面（含原片烧录的字幕），叠加：**人物轮廓**（细白线，逐帧跟随）+ 四个标注：**景别**（贴在主要人物旁）、**镜头运动**、**布光**（光源上画小圆圈，细线连到文字）、**色调**（主色区域画圆圈连线，标题旁三个自动取色的色块）。标注都是透明底、细白字加柔和阴影，避开人脸、硬字幕和亮区 |
-| 时间轴 | 56 个镜头按真实时长排成一条，当前镜头琥珀色，白色播放头；下面一排场景名，当前场高亮 |
+| 时间轴 | 全部镜头按真实时长排成一条，当前镜头琥珀色，白色播放头；下面一排场景名，当前场高亮 |
 | 面板 | 四行：**剧情 / 表演 / 声音 / 分析注释**。栏目名放在等宽的圆角深琥珀底块里（琥珀字），内容统一一种细字体、一个字号 |
 
 字体：开源的**霞鹜文楷 Light**（LXGW WenKai），全部文字只用这一款，层次靠字号和颜色（琥珀 #ECBA62 / 白 / 灰）。
@@ -89,15 +89,15 @@ ffmpeg -i clip.mp4 -vn -ac 1 -ar 16000 audio16k.wav
 
 ### 第 3 步：镜头检测与核验（`02_detect_cuts.py`）
 - 三路检测：`AdaptiveDetector(2.5)` 基线、`AdaptiveDetector(1.8, min_content_val=10)` 低阈值、`HashDetector`。**以基线为准**，只核验三者的分歧点。
-- 低阈值那一路在静止长镜里会吐出**间隔恰好约 10.4 秒的周期性伪切点**，看到这种等距切点直接忽略（图文版坑 #18 的同类问题）。
-- Hash 会把**车从镜头前掠过、镜头跟着横摇**误判成切点（本例 76.8 秒）；前景有摩托车、出租车穿过画面时也会多出切点。对每个分歧点，用 4fps 小图拼 montage 目视确认（`ffmpeg -ss T -t 18 -vf fps=4,scale=240:-1` → `montage -tile 12x`）。
-- 对每个保留下来的切点算一次两侧 1fps 帧的灰度均差，均差小于 8 的要复查。本例 55 个切点全部大于 8。
+- 低阈值那一路在静止长镜里会吐出**间隔恰好约 10.4 秒的周期性伪切点**，看到这种等距切点直接忽略。
+- Hash 会把**车从镜头前掠过、镜头跟着横摇**误判成切点；前景有摩托车、出租车穿过画面时也会多出切点。对每个分歧点，用 4fps 小图拼 montage 目视确认（`ffmpeg -ss T -t 18 -vf fps=4,scale=240:-1` → `montage -tile 12x`）。
+- 对每个保留下来的切点算一次两侧 1fps 帧的灰度均差，均差小于 8 的要复查。
 - `02b_build_shots.py` 生成 `shots.json`（含采样帧、重叠字幕、声音标签），并出 8 镜一页的帧拼图 `verify/sheet_*.jpg`。
 
 ### 第 4 步：硬字幕 → 台词时间轴（`03_subtitle_segments.py` + `03b_subtitle_sheets.sh`）
 - 不要每帧 OCR：先用「白字 + 附近有黑描边」做字幕带 mask，6fps 取样，按 mask 的 IoU（>0.55）判断是不是同一条字幕，得到每条的起止；短于 0.45 秒的丢掉。
-- 每条字幕取中间帧放大 2 倍再 OCR。**OCR 错字很多**（「纪录片」识别成「理录片」、「美玉」识别成「美呈」等），必须把字幕带拼成校对页，逐页用 Read 看图，把正确文字写进 `fixsubs.py` 的 `T` 字典。
-- **两行字幕的第一行常被裁掉**：对这些编号重新从视频取一条更高的字幕带（`crop=900:110:190:565`）再看。用 ffmpeg 在 `while read` 循环里取帧时要加 `-nostdin`，不然 ffmpeg 会吃掉循环的输入。
+- 每条字幕取中间帧放大 2 倍再 OCR。**OCR 错字很多**，必须把字幕带拼成校对页，逐页用 Read 看图，把正确文字写进 `fixsubs.py` 的 `T` 字典。
+- **两行字幕的第一行常被裁掉**：对这些编号重新从视频取一条更高的字幕带（`crop=900:110:190:565`）再看。用 ffmpeg 在 `while read` 循环里取帧时要加 `-nostdin`。
 - 说话人：按画面和上下文人工标在 `analysis.py` 的 `SPK`（字幕编号 → 人物），只有导出带台词的笔记时才用。
 - 没有烧录字幕：用 `04b_asr_whisper.py` 转录原语言，再由 Claude 翻译校对。
 
@@ -174,27 +174,3 @@ python3 08_export_notes.py $W -o 公开版.md                               # �
 | 画面标注字号 | 标题 19 / 内容 22 | 霞鹜文楷 Light |
 | 面板字号 | 栏目 24（底块宽 124）/ 内容 27，行高 1.55，行间距 22 | |
 | 输出 | 1080 × 自动高度，x264 veryfast crf 20 | 本例 988 秒约 220MB |
-
----
-
-## 七、目录
-
-```text
-film-shot-by-shot-video/
-├── SKILL.md
-├── README.md                       # 脚本索引
-├── scripts/
-│   ├── 01_device_encode.sh         # 用户电脑：分块转码 / 导音频 / 拼接
-│   ├── 02_detect_cuts.py           # 三路镜头检测
-│   ├── 02b_build_shots.py          # shots.json + 帧拼图 + 摘要
-│   ├── 03_subtitle_segments.py     # 硬字幕分段 + OCR + 字幕带
-│   ├── 03b_subtitle_sheets.sh      # 字幕校对页
-│   ├── 04_audio_tags.py            # 声音事件分类
-│   ├── 04b_asr_whisper.py          # （可选）无硬字幕时转录
-│   ├── 05_person_seg.py            # 逐帧人像分割
-│   ├── 06_anchor_grid.py           # 锚点网格图
-│   ├── 07_render_video.py          # 逐帧合成 + 编码
-│   ├── 08_export_notes.py          # 拉片笔记
-│   └── templates/                  # config / analysis / anchors / fixsubs 模板
-└── examples/possible-love/         # 《可能的爱》的 analysis.py、anchors.py、config.json、公开版笔记
-```

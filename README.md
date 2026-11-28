@@ -2,20 +2,21 @@
 
 只给 AI 一段成片，没有分镜，也没有现场照，让它倒推出这场戏是怎么拍出来的：机位在哪、怎么动，人怎么走，光从哪来，演员穿什么，屋里摆了哪些道具。然后在 Blender 里把现场搭回去，再用同样的机位“重拍”一遍，和原片逐帧对照。
 
-这个仓库收录了 8 个可复用的 Claude skill，按剧组分工分成五类：拍摄现场、灯光、服装、美术道具、拉片：
+这个仓库收录了 9 个可复用的 Claude skill，按剧组分工分成六类：拍摄现场、灯光、服装、美术道具、化妆、拉片：
 
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
-| 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″ |
-| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头 |
+| 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头” |
+| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄 |
 | 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头从全黑开始逐层加光；或整段戏的照明方案还原，全景逐盏点灯 | 《边境杀手》（2015）开场突袭戏；需要先用上面的 skill 搭好场景和灯位 |
-| 👗 **服装组** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | 逐镜头核对主角穿过几件衣服，原片截图 → GPT-image-2 产品图 → Rodin 3D，出 3D 转台 + 工艺卡片的卡点视频和服装清单 | 《花样年华》（2000）苏丽珍旗袍 19 件 |
-| 🪑 **美术道具组** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | 服装、实物道具、墙地面做旧全部列出并做成 3D，道具卡随原片滚动，定格时全标注 | 《布达佩斯大饭店》（2014）4 场戏，75 项道具 |
+| 👗 **服装组** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | 逐镜头核对主角穿过几件衣服，原片截图 → GPT-image-2 产品图 → Rodin 3D，出 3D 转台 + 工艺卡片的卡点视频和服装清单 | 《花样年华》（2000）苏丽珍旗袍 19 件；《爱乐之城》（2016）米娅和塞巴斯蒂安每次见面的 41 套穿搭 |
+| 🪑 **美术道具组** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | 服装、实物道具、墙地面做旧全部列出并做成 3D；每件道具出场时，从原片里的位置拉一根线连到它的 3D 卡片，定格时满屏连线 | 《布达佩斯大饭店》（2014）4 场戏，75 项道具 |
+| 💄 **化妆组** | [`film-makeup-reconstruction`](skills/film-makeup-reconstruction/SKILL.md) | 查幕后资料列出假体、发套、眼镜和彩妆的分层清单，3D 头模先逐层卸妆、再逐层上妆，每一步把原片里的证据点连到头模上 | 《至暗时刻》（2017）加里·奥德曼变成丘吉尔，11 步 |
 | 📋 **拉片 · 图文报告** | [`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md) | 整部片逐镜拉片：镜头边界检测得到真实镜头时长，逐镜写景别、运动、内容、台词和视听分析，出 HTML/PDF 报告 | 《霸王别姬》1331 镜、《爱丁顿》825 镜等 |
 | 🎞️ **拉片 · 视频** | [`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md) | 一段戏做成拉片视频：景别、镜头运动、布光、色调直接标在原片画面上（人物轮廓 + 光源/主色指引线），下方是剧情、表演、声音、分析注释，另出拉片笔记 | 《可能的爱》（2026）16分28秒，56 个镜头 |
 
-**怎么选**：想知道“机位和走位”，看拍摄现场三件套（先数剪辑点，见下文）；想知道“光”，用灯光组；想知道“穿什么、摆什么”，用服装组和美术道具组；只想先把整部片拆成镜头表，用拉片图文报告；想发一条能直接看的拉片视频，用视频拉片。拉片报告也可以当其他 skill 的第一步，用来挑要还原的段落。
+**怎么选**：想知道“机位和走位”，看拍摄现场三件套（先数剪辑点，见下文）；想知道“光”，用灯光组；想知道“穿什么、摆什么”，用服装组和美术道具组；想知道“这张脸是怎么化出来的”，用化妆组；只想先把整部片拆成镜头表，用拉片图文报告；想发一条能直接看的拉片视频，用视频拉片。拉片报告也可以当其他 skill 的第一步，用来挑要还原的段落。
 
 <table>
 <tr>
@@ -36,7 +37,7 @@
 - [长镜头还原：一台摄影机，走完一条街](#长镜头还原一台摄影机走完一条街)
 - [多镜头还原：138 个镜头，拼回一个房间](#多镜头还原138-个镜头拼回一个房间)
 - [一组图看懂：服装、道具、灯光怎么还原](#一组图看懂服装道具灯光怎么还原)
-- [其他几个 skill：灯光、服装、道具、拉片](#其他几个-skill灯光服装道具拉片)
+- [其他几个 skill：灯光、服装、道具、化妆、拉片](#其他几个-skill灯光服装道具化妆拉片)
 - [怎么使用这些 skill](#怎么使用这些-skill)
 - [仓库结构](#仓库结构)
 - [几点体会](#几点体会)
@@ -159,6 +160,18 @@
 
 <img src="docs/images/long-take/08-final.jpg" width="600" alt="《大事件》开场长镜头拍摄现场还原：成片版式和整个流程">
 
+### 第二个案例：《爱乐之城》开场高速路
+
+《爱乐之城》（2016）开场的高速路歌舞（原片 00:25–04:47，约 262 秒）看起来一镜到底，实际是三条素材拼起来的，画面里有几十辆车、上百个人。这次 skill 补上了几块：先查幕后资料确认接缝和器材，再动手；每条素材单独算一段机位曲线，接缝处不做平滑；车和人逐个编号排走位表；把摇臂、平台车和摄影师也建出来。成片是 1080×1440：上面是原片，下面是拍摄现场，左侧小图是车道俯视，标出当前是第几条素材、用的什么器材和镜头。
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/long-take/09-lalaland.gif" alt="《爱乐之城》开场：摇臂越过车顶，跟着跳舞的人移动"></td>
+<td width="32%"><img src="docs/images/long-take/09-lalaland-crane.jpg" alt="第二条素材：摇臂从中央护栏上方甩下来，回看红车"></td>
+<td width="32%"><img src="docs/images/long-take/10-lalaland-crowd.jpg" alt="后门拉开，车厢里是一支乐队，人群涌进画面"></td>
+</tr>
+</table>
+
 ---
 
 ## 多镜头还原：138 个镜头，拼回一个房间
@@ -248,6 +261,18 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 
 <img src="docs/images/multishot/09-overview.jpg" width="700" alt="《周处除三害》灵修堂拍摄现场还原总图：25 个机位方案、9 组光源">
 
+### 另一个案例：《奥德赛》大厅复仇
+
+诺兰《奥德赛》（2026）结尾的比弓和大厅复仇（原片 2:30:04–2:41:44），310 个镜头归成 34 个机位。每个镜头都列出景别、IMAX 焦距（附 S35 等效焦距）、推测光圈、机高、支架和运动，下方俯视现场里当前机位的取景范围会亮起来，右上角小图画出人物动线。另交镜头对照表 CSV 和同机位验收 PDF。
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/multishot/10-odyssey.gif" alt="《奥德赛》大厅复仇：成片切到哪个镜头，俯视现场里对应机位的取景范围就亮起来"></td>
+<td width="32%"><img src="docs/images/multishot/10-odyssey-closeup.jpg" alt="镜头 #49：中景，约 50mm，T2，IMAX 肩扛"></td>
+<td width="32%"><img src="docs/images/multishot/11-odyssey-handheld.jpg" alt="镜头 #302：特写，约 80mm，T1.4，手持跟拍"></td>
+</tr>
+</table>
+
 ## 一组图看懂：服装、道具、灯光怎么还原
 
 服装、美术道具、灯光三个 skill 的流程和成果，做成了 18 张竖图（1080×1440）：《花样年华》的旗袍、《布达佩斯大饭店》的道具、《边境杀手》的照明方案，每个部门 5 张，前面是总流程，最后是复盘。图里的检测框、尺寸、测光档数和表格都来自项目的实际数据。点开可以看大图。
@@ -315,9 +340,9 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 </tr>
 </table>
 
-## 其他几个 skill：灯光、服装、道具、拉片
+## 其他几个 skill：灯光、服装、道具、化妆、拉片
 
-下面四个 skill 目前只有 `SKILL.md`，方法、参数和踩过的坑都写在正文里。
+下面几个 skill（视频拉片除外）目前只有 `SKILL.md`，方法、参数和踩过的坑都写在正文里。
 
 ### 💡 灯光组：`film-lighting-breakdown`
 
@@ -337,9 +362,33 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 3. **Blender 校色**：Rodin 会冲淡颜色，按件调色；补回被抹掉的细微肌理。
 4. **成片**：竖版卡点视频，上面是原片，下面是 3D 转台，四周的工艺卡片（领、盘扣、襟、袖、滚边、开衩、用料、尺寸）用引线跟着转台指到对应部位；另交服装组 CSV。
 
+第二个案例换了个讲法，不讲工艺，讲服装怎么跟着人物关系走：《爱乐之城》（2016）按片中顺序剪出米娅和塞巴斯蒂安每一次见面，一共 41 套造型。下方是两人的 3D 全身像，配剧情标签（相遇、争吵、分手……）、简单的服装卡（颜色和款式）、服装设计师 Mary Zophres 的说法和 AI 的解读，上方一条色带记录两人主色的变化。结尾把 41 套排成一排。
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/costume/lalaland.gif" alt="《爱乐之城》：每次见面换一套，下方是两人的 3D 全身像和服装卡"></td>
+<td width="32%"><img src="docs/images/costume/01-lalaland-look.jpg" alt="第 5 次见面：剧情标签、AI 解读、两人的服装卡和设计师说法"></td>
+<td width="32%"><img src="docs/images/costume/02-lalaland-lineup.jpg" alt="结尾：41 套造型排成一排"></td>
+</tr>
+</table>
+
 ### 🪑 美术道具组：`film-props-reconstruction`
 
-以《布达佩斯大饭店》Zero 与 Gustave 的房间、员工食堂等 4 场戏为例（原片 49 秒），列出 75 项：服装 11、实物道具 59、墙地面做旧 5。3D 流程和服装组相同。成片下方是三行道具卡随原片滚动，每场定格时所有道具同时标注，结尾是分类总览；另交带分类和年代的道具清单。
+以《布达佩斯大饭店》Zero 与 Gustave 的房间、员工食堂等 4 场戏为例（原片 49 秒），列出 75 项：服装 11、实物道具 59、墙地面做旧 5。3D 流程和服装组相同。成片是 1080×1452 竖版：下方是本场道具的卡位网格，开场时全是空格；道具在原片里一出场，就从它的位置拉一根线连到对应的 3D 卡片，卡片留到本场结束。每个标注点逐帧跟踪，镜头推拉横移时连线始终指着道具；卡位按道具在画面里的左右顺序排，连线基本不交叉。每场末尾定格，全部连线同时亮起，结尾是 75 项分类总览；另交带分类和年代的道具清单。（早先的版式是三行道具卡随原片滚动，看不清是哪一件，已经换掉。）
+
+### 💄 化妆组：`film-makeup-reconstruction`
+
+以《至暗时刻》（2017）为例：加里·奥德曼每天要在化妆椅上坐三个多小时，才变成丘吉尔。先查化妆师本人的文章和行业媒体，列出分层清单（开拍前的翻模、雕塑，和每天按顺序的上妆），每一项标证据等级：访谈证实、原片可见或推断。再合并成 11 步：剃头洁肤 → 颈片 → 两片脸颊 → 鼻尖和下巴 → 耳后撑片 → 接缝 → 打底 → 手绘细节 → 定妆眉睫 → 发套 → 戴眼镜。
+
+成片是 1080×1452 竖版：上面是原片，左下是中性 3D 头模（写明不是演员本人），先一步步卸妆，再一步步上妆；右下是这一步用到的道具和产品卡片；每一步在原片上定格，用细线把证据点连到头模上。眼镜是“灵魂”道具：卸妆第一步先摘，上妆最后一步戴上。假体片由两尊头模的差值在 Blender 里切出来，其余道具照旧走截图 → GPT-image-2 → Rodin。另交分层清单 CSV 和证据点标注图。
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/makeup/hero.gif" alt="《至暗时刻》：3D 头模逐层卸妆，右侧清单一项项打勾"></td>
+<td width="32%"><img src="docs/images/makeup/01-step.jpg" alt="第 6 步：处理接缝，原片定格，证据点连到头模"></td>
+<td width="32%"><img src="docs/images/makeup/02-kit.jpg" alt="化妆箱总览：每天上妆要用到的全部道具和产品"></td>
+</tr>
+</table>
 
 ### 📋 拉片：`film-shot-by-shot-breakdown`
 
@@ -368,7 +417,7 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 
 - **Claude**：原项目是在 Claude 桌面 app 里做的。Claude 在云端跑计算，通过关联的电脑读片源、跑 ffmpeg，用 Blender MCP 操作本机的 Blender。
 - **Blender** + **Blender MCP 插件**（例如开源的 [blender-mcp](https://github.com/ahujasid/blender-mcp)）：建模和渲染全部通过插件的 `execute_blender_code` 完成。人物网格可以选用插件的 Hyper3D Rodin 生成，素材可以选用 Poly Haven。
-- **GPT-image-2**（服装组、美术道具组用）：原项目通过 MuleRouter 的接口调用，密钥只用环境变量传，不写进文件。
+- **GPT-image-2**（服装组、美术道具组、化妆组用）：原项目通过 MuleRouter 的接口调用，密钥只用环境变量传，不写进文件。
 - **Python 库**：`opencv-python`、`numpy`、`scipy`、`Pillow`、`pycolmap`（SfM），长镜头还要 `onnxruntime`（YOLOX）、`mediapipe`，字幕识别用 `rapidocr-onnxruntime`。
 - **ffmpeg**：要烧字幕的话需要带 libass。
 - **片源**：你自己合法获得的影片文件。本仓库不提供任何片源。
@@ -412,7 +461,7 @@ cp -r skills/film-* ~/.claude/skills/
 - 多镜头：[`skills/film-set-multicam/README.md`](skills/film-set-multicam/README.md)
 - 视频拉片：[`skills/film-shot-by-shot-video/README.md`](skills/film-shot-by-shot-video/README.md)
 
-其余 5 个 skill 目前只有 `SKILL.md`，算法和参数都写在正文里。
+其余 6 个 skill 目前只有 `SKILL.md`，算法和参数都写在正文里。
 
 ---
 
@@ -423,6 +472,8 @@ cp -r skills/film-* ~/.claude/skills/
 ├── README.md
 ├── docs/images/                       # 本页配图
 │   ├── departments/                   #   服装、道具、灯光图解（18 张竖图）
+│   ├── costume/                       #   《爱乐之城》服装
+│   ├── makeup/                        #   《至暗时刻》化妆
 │   ├── long-take/
 │   ├── multishot/
 │   └── shot-video/
@@ -442,6 +493,8 @@ cp -r skills/film-* ~/.claude/skills/
     ├── film-costume-reconstruction/   # 服装组：主角服装 3D 还原
     │   └── SKILL.md
     ├── film-props-reconstruction/     # 美术道具组：服装、道具、做旧
+    │   └── SKILL.md
+    ├── film-makeup-reconstruction/    # 化妆组：假体、发套、彩妆，逐层卸妆/上妆
     │   └── SKILL.md
     ├── film-shot-by-shot-breakdown/   # 拉片：逐镜拉片报告（HTML/PDF）
     │   └── SKILL.md
@@ -478,14 +531,15 @@ cp -r skills/film-* ~/.claude/skills/
 
 **Reconstructing a film's shooting set from the finished film alone, with AI.** No storyboards, no set photos: just the footage. Claude works out where every camera stood, how it moved, where the actors walked and where the light came from, rebuilds the set in Blender (through a Blender MCP add-on), and re-shoots it from the same camera positions to check against the original frame by frame.
 
-This repo collects eight reusable Claude skills for reconstructing how a film was made (documentation in Chinese), grouped by crew department:
+This repo collects nine reusable Claude skills for reconstructing how a film was made (documentation in Chinese), grouped by crew department:
 
-- **[`film-set-longtake`](skills/film-set-longtake/SKILL.md): for long takes.** One continuous camera move, reconstructed as a per-frame camera path. Uses SfM, vanishing points and known object sizes for scale, plus hand-solved keyframes where SfM breaks. People are detected, tracked, identified and placed on the ground. Example: the opening long take of *Breaking News* (Johnnie To, 2004), 6′47″, 9,768 frames.
-- **[`film-set-multicam`](skills/film-set-multicam/SKILL.md): for edited multi-camera scenes in one space.** Detect the cuts (muzzle flashes filtered out), group shots into camera setups, solve the room and every camera with a parametric bundle adjustment plus per-setup PnP, and infer the lighting with stated evidence and confidence. Output is a top-down set plan synced to the film's timeline. Example: the cult-hall scene in *The Pig, the Snake and the Pigeon* (2023): 138 shots, 25 camera setups, 9 light sources. Also covers ring-track multi-camera setups with cameras moving within a shot, as in the banquet scene of *Let the Bullets Fly* (2010): 308 shots.
+- **[`film-set-longtake`](skills/film-set-longtake/SKILL.md): for long takes.** One continuous camera move, reconstructed as a per-frame camera path. Uses SfM, vanishing points and known object sizes for scale, plus hand-solved keyframes where SfM breaks. People are detected, tracked, identified and placed on the ground. Example: the opening long take of *Breaking News* (Johnnie To, 2004), 6′47″, 9,768 frames; also the freeway opening of *La La Land* (2016), which looks like one take but is stitched from three, with each take solved as its own camera path and the crane, platform truck and operators modelled.
+- **[`film-set-multicam`](skills/film-set-multicam/SKILL.md): for edited multi-camera scenes in one space.** Detect the cuts (muzzle flashes filtered out), group shots into camera setups, solve the room and every camera with a parametric bundle adjustment plus per-setup PnP, and infer the lighting with stated evidence and confidence. Output is a top-down set plan synced to the film's timeline. Example: the cult-hall scene in *The Pig, the Snake and the Pigeon* (2023): 138 shots, 25 camera setups, 9 light sources. Also covers ring-track multi-camera setups with cameras moving within a shot, as in the banquet scene of *Let the Bullets Fly* (2010): 308 shots; and the hall-massacre climax of Nolan's *The Odyssey* (2026): 310 shots, 34 setups, with IMAX focal length, stop, height and support listed per shot.
 - **[`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md): shooting passes and the full crew.** Builds on the multishot skill: infers which setups were shot together in each pass, measures per-shot camera parameters (shot size, focal length, focus and depth of field), and rebuilds the set with continuous actor blocking, camera operator, boom operator and inferred lighting, rendered as a vertical teaching video. Example: the apartment argument in *Marriage Story* (2019): 147 shots, 30 setups, 14 passes.
 - **[`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md): lighting department.** Either a single-shot breakdown (lights switched on one layer at a time from full black, in four stacked views, ending with a comparison against the original) or a whole-scene lighting plan (the original sequence, a 3D still per shot, and the full stage lit fixture by fixture).
-- **[`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md): costume department.** Counts every outfit the lead wears shot by shot, turns film stills into product photos with GPT-image-2 and then into 3D with Rodin, colour-corrects in Blender, and renders a beat-synced vertical video with turntables and annotated construction cards, plus a costume list. Example: Maggie Cheung's 19 cheongsams in *In the Mood for Love* (2000).
-- **[`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md): art and props department.** Lists every costume, prop and set-ageing treatment in a scene, rebuilds them in 3D with the same pipeline, and renders scrolling prop cards under the original footage with fully labelled freeze frames. Example: four scenes of *The Grand Budapest Hotel* (2014), 75 items.
+- **[`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md): costume department.** Counts every outfit the lead wears shot by shot, turns film stills into product photos with GPT-image-2 and then into 3D with Rodin, colour-corrects in Blender, and renders a beat-synced vertical video with turntables and annotated construction cards, plus a costume list. Example: Maggie Cheung's 19 cheongsams in *In the Mood for Love* (2000); also the 41 outfits Mia and Sebastian wear across every meeting in *La La Land* (2016), shown as a story of their relationship rather than of tailoring.
+- **[`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md): art and props department.** Lists every costume, prop and set-ageing treatment in a scene, rebuilds them in 3D with the same pipeline, and renders a vertical video in which each prop, as it appears, gets a tracked leader line from its position in the footage to its 3D card below; at each freeze frame every line lights up at once. Example: four scenes of *The Grand Budapest Hotel* (2014), 75 items.
+- **[`film-makeup-reconstruction`](skills/film-makeup-reconstruction/SKILL.md): makeup department.** Researches the makeup artists' own accounts to build a layered list of prosthetics, wig, glasses and products, each tagged with its level of evidence, then strips a neutral 3D head layer by layer and makes it up again step by step, linking evidence points in the original footage to the head. Example: Gary Oldman becoming Churchill in *Darkest Hour* (2017), 11 steps.
 - **[`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md): shot-by-shot analysis.** Detects real shot boundaries for a whole feature, has parallel agents read each shot's frames and burned-in subtitles, and assembles an HTML/PDF report with shot size, movement, content, dialogue and analysis. Example: *Farewell My Concubine*, 1,331 shots.
 - **[`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md): shot-by-shot analysis as a video.** Turns a scene into a breakdown video plus Markdown notes. Shot size, camera movement, lighting and colour are annotated directly on the footage: per-frame person outlines from YOLOv8 segmentation, rings with leader lines on light sources and dominant colours, and labels placed automatically where they avoid faces, bright areas and burned-in subtitles. Below the footage: action, performance, sound and an analysis note for each shot. Example: Lee Chang-dong's *Possible Love* (2026), a 16-minute scene, 56 shots.
 
