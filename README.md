@@ -1,5 +1,7 @@
 # AI 根据电影原片还原拍摄现场：电影拍摄还原类 skill 合集
 
+**中文** | [English](README.en.md)
+
 只给 AI 一段成片，没有分镜，也没有现场照，让它倒推出这场戏是怎么拍出来的：机位在哪、怎么动，人怎么走，光从哪来，演员穿什么，屋里摆了哪些道具。然后在 Blender 里把现场搭回去，再用同样的机位“重拍”一遍，和原片逐帧对照。
 
 这个仓库收录了 9 个可复用的 Claude skill，按剧组分工分成六类：拍摄现场、灯光、服装、美术道具、化妆、拉片：
@@ -41,7 +43,8 @@
 - [怎么使用这些 skill](#怎么使用这些-skill)
 - [仓库结构](#仓库结构)
 - [几点体会](#几点体会)
-- [English summary](#english-summary)
+- [声明](#声明)
+- [English version](README.en.md)
 
 ---
 
@@ -469,8 +472,9 @@ cp -r skills/film-* ~/.claude/skills/
 
 ```text
 .
-├── README.md
-├── docs/images/                       # 本页配图
+├── README.md                          # 中文（本页）
+├── README.en.md                       # 英文
+├── docs/images/                       # 两个页面共用的配图
 │   ├── departments/                   #   服装、道具、灯光图解（18 张竖图）
 │   ├── costume/                       #   《爱乐之城》服装
 │   ├── makeup/                        #   《至暗时刻》化妆
@@ -511,7 +515,7 @@ cp -r skills/film-* ~/.claude/skills/
 
 - **给 AI 足够的上下文，它就能做出很有意思的东西。** 上下文 = 素材 + 目标 + 反馈：片源、精确到秒的时间码、想要的呈现形式，以及具体到“第几页第几帧”的意见。
 - **它不只是听话。** 一开始想拆《花样年华》，它先泼了冷水：王家卫的方案是边拍边“长”出来的，倒推出来的东西其实是替他整理的，不适合当教材。算不准的地方，它会主动标“推测”。
-- **经验可以沉淀。** 每个项目做完，都让它把方法和踩过的坑写成 skill，下次换一部电影，不用从头摸索。这个仓库里的 7 个 skill 都是这么来的。
+- **经验可以沉淀。** 每个项目做完，都让它把方法和踩过的坑写成 skill，下次换一部电影，不用从头摸索。这个仓库里的 skill 都是这么来的。
 
 看它从一堆像素里抠出尺寸、机位和光，很像看侦探破案。拉片以前只能靠经验和想象，现在可以“走进去看”。
 
@@ -527,24 +531,4 @@ cp -r skills/film-* ~/.claude/skills/
 
 ---
 
-## English summary
-
-**Reconstructing a film's shooting set from the finished film alone, with AI.** No storyboards, no set photos: just the footage. Claude works out where every camera stood, how it moved, where the actors walked and where the light came from, rebuilds the set in Blender (through a Blender MCP add-on), and re-shoots it from the same camera positions to check against the original frame by frame.
-
-This repo collects nine reusable Claude skills for reconstructing how a film was made (documentation in Chinese), grouped by crew department:
-
-- **[`film-set-longtake`](skills/film-set-longtake/SKILL.md): for long takes.** One continuous camera move, reconstructed as a per-frame camera path. Uses SfM, vanishing points and known object sizes for scale, plus hand-solved keyframes where SfM breaks. People are detected, tracked, identified and placed on the ground. Example: the opening long take of *Breaking News* (Johnnie To, 2004), 6′47″, 9,768 frames; also the freeway opening of *La La Land* (2016), which looks like one take but is stitched from three, with each take solved as its own camera path and the crane, platform truck and operators modelled.
-- **[`film-set-multicam`](skills/film-set-multicam/SKILL.md): for edited multi-camera scenes in one space.** Detect the cuts (muzzle flashes filtered out), group shots into camera setups, solve the room and every camera with a parametric bundle adjustment plus per-setup PnP, and infer the lighting with stated evidence and confidence. Output is a top-down set plan synced to the film's timeline. Example: the cult-hall scene in *The Pig, the Snake and the Pigeon* (2023): 138 shots, 25 camera setups, 9 light sources. Also covers ring-track multi-camera setups with cameras moving within a shot, as in the banquet scene of *Let the Bullets Fly* (2010): 308 shots; and the hall-massacre climax of Nolan's *The Odyssey* (2026): 310 shots, 34 setups, with IMAX focal length, stop, height and support listed per shot.
-- **[`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md): shooting passes and the full crew.** Builds on the multishot skill: infers which setups were shot together in each pass, measures per-shot camera parameters (shot size, focal length, focus and depth of field), and rebuilds the set with continuous actor blocking, camera operator, boom operator and inferred lighting, rendered as a vertical teaching video. Example: the apartment argument in *Marriage Story* (2019): 147 shots, 30 setups, 14 passes.
-- **[`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md): lighting department.** Either a single-shot breakdown (lights switched on one layer at a time from full black, in four stacked views, ending with a comparison against the original) or a whole-scene lighting plan (the original sequence, a 3D still per shot, and the full stage lit fixture by fixture).
-- **[`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md): costume department.** Counts every outfit the lead wears shot by shot, turns film stills into product photos with GPT-image-2 and then into 3D with Rodin, colour-corrects in Blender, and renders a beat-synced vertical video with turntables and annotated construction cards, plus a costume list. Example: Maggie Cheung's 19 cheongsams in *In the Mood for Love* (2000); also the 41 outfits Mia and Sebastian wear across every meeting in *La La Land* (2016), shown as a story of their relationship rather than of tailoring.
-- **[`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md): art and props department.** Lists every costume, prop and set-ageing treatment in a scene, rebuilds them in 3D with the same pipeline, and renders a vertical video in which each prop, as it appears, gets a tracked leader line from its position in the footage to its 3D card below; at each freeze frame every line lights up at once. Example: four scenes of *The Grand Budapest Hotel* (2014), 75 items.
-- **[`film-makeup-reconstruction`](skills/film-makeup-reconstruction/SKILL.md): makeup department.** Researches the makeup artists' own accounts to build a layered list of prosthetics, wig, glasses and products, each tagged with its level of evidence, then strips a neutral 3D head layer by layer and makes it up again step by step, linking evidence points in the original footage to the head. Example: Gary Oldman becoming Churchill in *Darkest Hour* (2017), 11 steps.
-- **[`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md): shot-by-shot analysis.** Detects real shot boundaries for a whole feature, has parallel agents read each shot's frames and burned-in subtitles, and assembles an HTML/PDF report with shot size, movement, content, dialogue and analysis. Example: *Farewell My Concubine*, 1,331 shots.
-- **[`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md): shot-by-shot analysis as a video.** Turns a scene into a breakdown video plus Markdown notes. Shot size, camera movement, lighting and colour are annotated directly on the footage: per-frame person outlines from YOLOv8 segmentation, rings with leader lines on light sources and dominant colours, and labels placed automatically where they avoid faces, bright areas and burned-in subtitles. Below the footage: action, performance, sound and an analysis note for each shot. Example: Lee Chang-dong's *Possible Love* (2026), a 16-minute scene, 56 shots.
-
-**Costume, props and lighting at a glance:** 18 vertical cards in [`docs/images/departments/`](docs/images/departments/) walk through the three department skills step by step, using the actual detection boxes, measurements and tables from each project.
-
-**Which set-reconstruction skill to use:** count the cuts. A single long, moving shot calls for the long-take skill. Many cuts within one fixed space call for the multishot skill.
-
-Film stills are copyright of their owners and are used here for study and commentary. All camera and lighting plans are inferences from the finished film, not the productions' actual plans.
+**English version:** the full README in English is at [README.en.md](README.en.md). The `SKILL.md` files are in Chinese; Claude reads them fine and can work with you in English.
