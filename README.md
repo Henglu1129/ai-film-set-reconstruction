@@ -8,8 +8,8 @@
 
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
-| 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头” |
-| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位 |
+| 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头”；《赎罪》（2007）敦刻尔克海滩，5′06″ 斯坦尼康一镜到底 |
+| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位；《敦刻尔克》（2017）空战，112 个镜头 → 8 类机位 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄 |
 | 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头从全黑开始逐层加光；或整段戏的照明方案还原，全景逐盏点灯 | 《边境杀手》（2015）开场突袭戏；需要先用上面的 skill 搭好场景和灯位 |
 | 👗 **服装组** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | 逐镜头核对主角穿过几件衣服，原片截图 → GPT-image-2 产品图 → Rodin 3D，出 3D 转台 + 工艺卡片的卡点视频和服装清单 | 《花样年华》（2000）苏丽珍旗袍 19 件；《爱乐之城》（2016）米娅和塞巴斯蒂安每次见面的 41 套穿搭 |
@@ -175,6 +175,18 @@
 </tr>
 </table>
 
+### 第三个案例：《赎罪》敦刻尔克海滩
+
+《赎罪》（2007）的敦刻尔克海滩（原片 1:05:08.6 起，306 秒、7342 帧）是真正的一镜到底：一台斯坦尼康跟着主角一行三人穿过撤退前的海滩，画面里有上千名群演。这次先查掌机 Peter Robertson 的自述，确认器材（Panaflex XL + 17.5–34mm 短变焦）和路线：先站在小车后平台上跟拍，下车步行上海滩、绕过演奏台，再坐三轮车倒退跟拍，最后下车走上台阶。群演按出场顺序分成 14 个动作组（射杀马匹、演奏台合唱、旋转木马……），排成调度表。成片是 1080×1440：上面是原片，下面是拍摄现场，右上角写着当前的载具和运动方式（比如「斯坦尼康 · 倒退跟拍 · 三轮车」）和正在拍、马上拍的动作组，右下小图是全景俯视和机位路线，底部细条是载具和动作组的时间轴。
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/long-take/11-atonement.gif" alt="《赎罪》：三轮车倒退推着斯坦尼康，经过旋转木马"></td>
+<td width="32%"><img src="docs/images/long-take/11-atonement-car.jpg" alt="第一段：斯坦尼康站在小车后平台上跟拍，正在拍射杀马匹"></td>
+<td width="32%"><img src="docs/images/long-take/12-atonement-tricycle.jpg" alt="三轮车倒退跟拍，马上要拍旋转木马"></td>
+</tr>
+</table>
+
 ---
 
 ## 多镜头还原：138 个镜头，拼回一个房间
@@ -273,6 +285,18 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 <td width="36%"><img src="docs/images/multishot/10-odyssey.gif" alt="《奥德赛》大厅复仇：成片切到哪个镜头，俯视现场里对应机位的取景范围就亮起来"></td>
 <td width="32%"><img src="docs/images/multishot/10-odyssey-closeup.jpg" alt="镜头 #49：中景，约 50mm，T2，IMAX 肩扛"></td>
 <td width="32%"><img src="docs/images/multishot/11-odyssey-handheld.jpg" alt="镜头 #302：特写，约 80mm，T1.4，手持跟拍"></td>
+</tr>
+</table>
+
+### 第三个案例：《敦刻尔克》空战
+
+诺兰《敦刻尔克》（2017）的喷火式战斗机空战（原片 0:35–0:49 之间的三段），112 个镜头按摄影机挂在哪里归成 8 类机位：座舱外隔着风挡拍（A）、潜望镜头伸到风挡位置正对演员（B1）、地面悬崖边的万向座舱（B2）、机身侧机翼根部（C、D）、演员身后越肩（E）、Aerostar 摄影飞机机头追拍（F）、战斗机机身朝前的挂点（G）。同样是正对演员的近景，是在天上拍还是在地上拍，靠量座舱框在画面里的晃动来分：摄影机和机身连在一起时，座舱框几乎不动；座舱框剧烈晃动，说明摄影机没和机身连在一起，是地面上的万向座舱。每个镜头都列出景别、镜头运动、画面滚转、颠簸和机上人员（据资料），下方 3D 画出当前的飞机、挂点和取景范围。成片 1080×1644，另有只剪第一段（55 个镜头）的短版和逐镜头参数表 CSV。
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/multishot/12-dunkirk.gif" alt="《敦刻尔克》：每切一个镜头，下方 3D 就换成对应的飞机、挂点和取景范围"></td>
+<td width="32%"><img src="docs/images/multishot/12-dunkirk-periscope.jpg" alt="B1 类机位：潜望镜头伸到风挡位置，正对演员拍近景"></td>
+<td width="32%"><img src="docs/images/multishot/13-dunkirk-ground.jpg" alt="B2 类机位：座舱架在悬崖边的万向平台上，摄影机在独立三脚架上"></td>
 </tr>
 </table>
 

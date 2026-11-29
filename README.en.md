@@ -8,8 +8,8 @@ This repo collects 9 reusable Claude skills, grouped by crew department into six
 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
-| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three |
-| 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups |
+| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Atonement* (2007), the Dunkirk beach, a 5′06″ Steadicam one-take |
+| 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions |
 | 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes |
 | 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | A single shot lit layer by layer from full black, or a whole scene's lighting plan with the stage lit fixture by fixture | *Sicario* (2015), opening raid; needs a set and light positions built with the skills above |
 | 👗 **Costume** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | Counts every outfit the lead wears shot by shot; film still → GPT-image-2 product photo → Rodin 3D; a beat-synced video of 3D turntables and construction cards, plus a costume list | *In the Mood for Love* (2000), Su Li-zhen's 19 cheongsams; *La La Land* (2016), the 41 outfits Mia and Sebastian wear across their meetings |
@@ -174,6 +174,18 @@ The freeway musical number that opens *La La Land* (2016) (00:25–04:47 in the 
 </tr>
 </table>
 
+### A third example: the Dunkirk beach in *Atonement*
+
+The Dunkirk beach in *Atonement* (2007) (from 1:05:08.6 in the film, 306 seconds, 7,342 frames) is a true one-take: a single Steadicam follows the three leads across the beach before the evacuation, with over a thousand extras in frame. This time the skill started from Steadicam operator Peter Robertson's own account to confirm the equipment (Panaflex XL with a 17.5–34mm short zoom) and the route: riding the back of a small vehicle, stepping off to walk up the beach and round the bandstand, riding a tricycle backwards, then stepping off again to climb the stairs. The extras are split into 14 action groups in order of appearance (shooting the horses, the bandstand choir, the carousel…) and laid out in a blocking schedule. The video is 1080×1440: the original on top, the set below; the top right shows the current vehicle and move (e.g. "Steadicam · backward follow · tricycle") and the group being shot now and next, a small map at bottom right shows the whole beach and the camera route, and a thin strip at the bottom is a timeline of vehicles and action groups.
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/long-take/11-atonement.gif" alt="Atonement: a tricycle carries the Steadicam backwards past the carousel"></td>
+<td width="32%"><img src="docs/images/long-take/11-atonement-car.jpg" alt="First stretch: the Steadicam rides the back of a small vehicle while the horses are shot"></td>
+<td width="32%"><img src="docs/images/long-take/12-atonement-tricycle.jpg" alt="Backward follow on the tricycle, with the carousel coming up next"></td>
+</tr>
+</table>
+
 ---
 
 ## Multi-shot: 138 shots, put back into one room
@@ -272,6 +284,18 @@ The bow contest and hall massacre that close Nolan's *The Odyssey* (2026) (2:30:
 <td width="36%"><img src="docs/images/multishot/10-odyssey.gif" alt="The Odyssey hall massacre: at every cut, the matching camera's field of view lights up on the top-down set"></td>
 <td width="32%"><img src="docs/images/multishot/10-odyssey-closeup.jpg" alt="Shot #49: medium shot, about 50mm, T2, IMAX on the shoulder"></td>
 <td width="32%"><img src="docs/images/multishot/11-odyssey-handheld.jpg" alt="Shot #302: close-up, about 80mm, T1.4, handheld follow"></td>
+</tr>
+</table>
+
+### A third example: the dogfight in *Dunkirk*
+
+The Spitfire dogfight in Nolan's *Dunkirk* (2017) (three sequences between 0:35 and 0:49 in the film): 112 shots grouped into 8 camera positions by where the camera is mounted: outside the cockpit, shooting through the windscreen (A); a periscope lens reaching into the windscreen position, facing the actor (B1); a gimbaled cockpit on the ground at a clifftop (B2); on the fuselage at the wing root (C, D); over the actor's shoulder from behind (E); on the nose of an Aerostar camera plane, chasing (F); a forward-facing mount on the fighter's fuselage (G). For the same frontal close-up, whether it was shot in the air or on the ground is told apart by measuring how much the cockpit frame shakes in the image: when the camera is rigidly attached to the plane, the frame barely moves; when it shakes hard, the camera isn't attached, and the cockpit is the ground gimbal. Every shot lists shot size, camera movement, frame roll, bumpiness and who was on board (per production sources), and the 3D below shows the current plane, mount and field of view. The video is 1080×1644, with a short cut of the first sequence only (55 shots) and a per-shot parameter CSV.
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/multishot/12-dunkirk.gif" alt="Dunkirk: at every cut, the 3D below switches to the matching plane, mount and field of view"></td>
+<td width="32%"><img src="docs/images/multishot/12-dunkirk-periscope.jpg" alt="Position B1: a periscope lens in the windscreen position, a close-up facing the actor"></td>
+<td width="32%"><img src="docs/images/multishot/13-dunkirk-ground.jpg" alt="Position B2: the cockpit on a clifftop gimbal, the camera on its own tripod"></td>
 </tr>
 </table>
 
