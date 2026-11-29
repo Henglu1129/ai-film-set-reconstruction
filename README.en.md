@@ -8,7 +8,7 @@ This repo collects 9 reusable Claude skills, grouped by crew department into six
 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
-| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Atonement* (2007), the Dunkirk beach, a 5′06″ Steadicam one-take |
+| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three |
 | 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions |
 | 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes |
 | 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | A single shot lit layer by layer from full black, or a whole scene's lighting plan with the stage lit fixture by fixture | *Sicario* (2015), opening raid; needs a set and light positions built with the skills above |
@@ -171,18 +171,6 @@ The freeway musical number that opens *La La Land* (2016) (00:25–04:47 in the 
 <td width="36%"><img src="docs/images/long-take/09-lalaland.gif" alt="La La Land opening: the crane clears the car roofs, following the dancers"></td>
 <td width="32%"><img src="docs/images/long-take/09-lalaland-crane.jpg" alt="Take two: the crane swings down over the central barrier to look back at the red car"></td>
 <td width="32%"><img src="docs/images/long-take/10-lalaland-crowd.jpg" alt="The truck's back doors open on a band, and the crowd floods into frame"></td>
-</tr>
-</table>
-
-### A third example: the Dunkirk beach in *Atonement*
-
-The Dunkirk beach in *Atonement* (2007) (from 1:05:08.6 in the film, 306 seconds, 7,342 frames) is a true one-take: a single Steadicam follows the three leads across the beach before the evacuation, with over a thousand extras in frame. This time the skill started from Steadicam operator Peter Robertson's own account to confirm the equipment (Panaflex XL with a 17.5–34mm short zoom) and the route: riding the back of a small vehicle, stepping off to walk up the beach and round the bandstand, riding a tricycle backwards, then stepping off again to climb the stairs. The extras are split into 14 action groups in order of appearance (shooting the horses, the bandstand choir, the carousel…) and laid out in a blocking schedule. The video is 1080×1440: the original on top, the set below; the top right shows the current vehicle and move (e.g. "Steadicam · backward follow · tricycle") and the group being shot now and next, a small map at bottom right shows the whole beach and the camera route, and a thin strip at the bottom is a timeline of vehicles and action groups.
-
-<table>
-<tr>
-<td width="36%"><img src="docs/images/long-take/11-atonement.gif" alt="Atonement: a tricycle carries the Steadicam backwards past the carousel"></td>
-<td width="32%"><img src="docs/images/long-take/11-atonement-car.jpg" alt="First stretch: the Steadicam rides the back of a small vehicle while the horses are shot"></td>
-<td width="32%"><img src="docs/images/long-take/12-atonement-tricycle.jpg" alt="Backward follow on the tricycle, with the carousel coming up next"></td>
 </tr>
 </table>
 

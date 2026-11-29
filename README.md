@@ -8,7 +8,7 @@
 
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
-| 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头”；《赎罪》（2007）敦刻尔克海滩，5′06″ 斯坦尼康一镜到底 |
+| 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头” |
 | 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位；《敦刻尔克》（2017）空战，112 个镜头 → 8 类机位 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄 |
 | 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头从全黑开始逐层加光；或整段戏的照明方案还原，全景逐盏点灯 | 《边境杀手》（2015）开场突袭戏；需要先用上面的 skill 搭好场景和灯位 |
@@ -172,18 +172,6 @@
 <td width="36%"><img src="docs/images/long-take/09-lalaland.gif" alt="《爱乐之城》开场：摇臂越过车顶，跟着跳舞的人移动"></td>
 <td width="32%"><img src="docs/images/long-take/09-lalaland-crane.jpg" alt="第二条素材：摇臂从中央护栏上方甩下来，回看红车"></td>
 <td width="32%"><img src="docs/images/long-take/10-lalaland-crowd.jpg" alt="后门拉开，车厢里是一支乐队，人群涌进画面"></td>
-</tr>
-</table>
-
-### 第三个案例：《赎罪》敦刻尔克海滩
-
-《赎罪》（2007）的敦刻尔克海滩（原片 1:05:08.6 起，306 秒、7342 帧）是真正的一镜到底：一台斯坦尼康跟着主角一行三人穿过撤退前的海滩，画面里有上千名群演。这次先查掌机 Peter Robertson 的自述，确认器材（Panaflex XL + 17.5–34mm 短变焦）和路线：先站在小车后平台上跟拍，下车步行上海滩、绕过演奏台，再坐三轮车倒退跟拍，最后下车走上台阶。群演按出场顺序分成 14 个动作组（射杀马匹、演奏台合唱、旋转木马……），排成调度表。成片是 1080×1440：上面是原片，下面是拍摄现场，右上角写着当前的载具和运动方式（比如「斯坦尼康 · 倒退跟拍 · 三轮车」）和正在拍、马上拍的动作组，右下小图是全景俯视和机位路线，底部细条是载具和动作组的时间轴。
-
-<table>
-<tr>
-<td width="36%"><img src="docs/images/long-take/11-atonement.gif" alt="《赎罪》：三轮车倒退推着斯坦尼康，经过旋转木马"></td>
-<td width="32%"><img src="docs/images/long-take/11-atonement-car.jpg" alt="第一段：斯坦尼康站在小车后平台上跟拍，正在拍射杀马匹"></td>
-<td width="32%"><img src="docs/images/long-take/12-atonement-tricycle.jpg" alt="三轮车倒退跟拍，马上要拍旋转木马"></td>
 </tr>
 </table>
 
