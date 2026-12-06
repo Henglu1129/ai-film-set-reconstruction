@@ -4,21 +4,22 @@
 
 Give the AI nothing but a finished scene: no storyboards, no set photos. It works backwards to how the scene was shot: where each camera stood and how it moved, where the actors walked, where the light came from, what the cast wore and which props filled the room. Then it rebuilds the set in Blender, "re-shoots" it from the same camera positions, and checks the result against the original frame by frame.
 
-This repo collects 9 reusable Claude skills, grouped by crew department into six categories: shooting set, lighting, costume, art and props, makeup, and shot-by-shot analysis.
+This repo collects 10 reusable Claude skills, grouped by crew department into six categories: shooting set, lighting, costume, art and props, makeup, and shot-by-shot analysis.
 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
-| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three |
-| 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions |
-| 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes |
+| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street, or moves around inside a moving car; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Children of Men* (2006), the ambush in the car, stitched from six takes |
+| 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups |
+| 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew; two types: dialogue scenes in an enclosed interior, and vehicle scenes in open space (dogfights, car and boat scenes) | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions (where the camera is mounted, who is on board) |
 | 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | A single shot lit layer by layer from full black, or a whole scene's lighting plan with the stage lit fixture by fixture | *Sicario* (2015), opening raid; needs a set and light positions built with the skills above |
 | 👗 **Costume** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | Counts every outfit the lead wears shot by shot; film still → GPT-image-2 product photo → Rodin 3D; a beat-synced video of 3D turntables and construction cards, plus a costume list | *In the Mood for Love* (2000), Su Li-zhen's 19 cheongsams; *La La Land* (2016), the 41 outfits Mia and Sebastian wear across their meetings |
 | 🪑 **Art and props** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | Lists every costume, prop and set-ageing treatment and builds each in 3D; as each prop appears, a line runs from it in the footage to its 3D card, and every line lights up at the freeze frame | *The Grand Budapest Hotel* (2014), 4 scenes, 75 items |
 | 💄 **Makeup** | [`film-makeup-reconstruction`](skills/film-makeup-reconstruction/SKILL.md) | Researches the production to list prosthetics, wig, glasses and makeup in layers; a 3D head is stripped layer by layer, then made up step by step, with evidence points in the footage linked to the head | *Darkest Hour* (2017), Gary Oldman becoming Churchill, 11 steps |
 | 📋 **Shot-by-shot · report** | [`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md) | Breaks a whole film into shots: real shot lengths from boundary detection, then shot size, movement, content, dialogue and audiovisual analysis per shot, as an HTML/PDF report | *Farewell My Concubine*, 1,331 shots; *Eddington*, 825 shots; and more |
 | 🎞️ **Shot-by-shot · video** | [`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md) | Turns a scene into a breakdown video: shot size, camera movement, lighting and colour drawn on the footage (person outlines plus leader lines to light sources and dominant colours), with action, performance, sound and analysis below, plus Markdown notes | *Possible Love* (2026), 16′28″, 56 shots |
+| 🔍 **Shot-by-shot · technique supercut** | [`film-technique-supercut`](skills/film-technique-supercut/SKILL.md) | Reads a whole film, finds every shot that uses a given shooting or framing technique, marks it on the footage and cuts them into a supercut | *Yi Yi* (2000), four techniques, 92 shots: through glass 19, frame within a frame 30, dwarfed in the frame 24, backs of heads 19; a 3′38″ compilation |
 
-**Which one to use:** for camera positions and blocking, use the three shooting-set skills (count the cuts first, see below). For light, use the lighting skill. For what people wear and what fills the room, use the costume and props skills. For how a face was built, use the makeup skill. To break a whole film into a shot list first, use the shot-by-shot report; for a breakdown video you can post as is, use the video version. The report also works as a first step for the other skills, to pick which scene to reconstruct.
+**Which one to use:** for camera positions and blocking, use the three shooting-set skills (count the cuts first, see below). For light, use the lighting skill. For what people wear and what fills the room, use the costume and props skills. For how a face was built, use the makeup skill. To break a whole film into a shot list first, use the shot-by-shot report; for a breakdown video you can post as is, use the video version; to catalogue the techniques a director keeps returning to across a whole film, use the technique supercut. The report also works as a first step for the other skills, to pick which scene to reconstruct.
 
 <table>
 <tr>
@@ -174,6 +175,18 @@ The freeway musical number that opens *La La Land* (2016) (00:25–04:47 in the 
 </tr>
 </table>
 
+### A third example: the ambush in the car in *Children of Men*
+
+The ambush in *Children of Men* (2006) (26:14.92–30:22.71 in the source, 247.8 seconds) is a long take inside a car: the camera is mounted in a modified car with its roof removed and moves between the front and back seats, while the woods, motorbikes and crowds outside keep moving; the whole sequence is actually stitched from 6 takes with 5 hidden cuts. SfM inside a car is close to useless, so the camera keyframes are placed by hand in the car's own coordinates, and the car's path through the world is built separately. The 3D view doesn't follow the original's close-ups either: it is a fixed high-angle view travelling with the car, showing the modified car, the rail-mounted camera head and the crew riding on the roof; for the stretch where a camera outside takes over, it switches to a normal car with its roof on and the operator outside. The video is 1080×1440: the original on top, the set below, the current take, rig and camera head at top right, and a small inset on the left with a top-down view of the car and a timeline of the 6 takes. At every hidden cut the video freezes for 2.5 seconds to explain how the crew hid it.
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/long-take/11-children-of-men.gif" alt="Children of Men: the small talk in the car plays out, then a freeze at the first hidden cut explains how the crew hid it"></td>
+<td width="32%"><img src="docs/images/long-take/11-children-of-men-rig.jpg" alt="Take one: the camera on a rail-mounted head inside the roofless modified car, the crew riding on the roof"></td>
+<td width="32%"><img src="docs/images/long-take/12-children-of-men-cut.jpg" alt="The first hidden cut: the camera whips past dark clothing, a few frames go dark and blurred, and the second take is joined there"></td>
+</tr>
+</table>
+
 ---
 
 ## Multi-shot: 138 shots, put back into one room
@@ -277,7 +290,7 @@ The bow contest and hall massacre that close Nolan's *The Odyssey* (2026) (2:30:
 
 ### A third example: the dogfight in *Dunkirk*
 
-The Spitfire dogfight in Nolan's *Dunkirk* (2017) (three sequences between 0:35 and 0:49 in the film): 112 shots grouped into 8 camera positions by where the camera is mounted: outside the cockpit, shooting through the windscreen (A); a periscope lens reaching into the windscreen position, facing the actor (B1); a gimbaled cockpit on the ground at a clifftop (B2); on the fuselage at the wing root (C, D); over the actor's shoulder from behind (E); on the nose of an Aerostar camera plane, chasing (F); a forward-facing mount on the fighter's fuselage (G). For the same frontal close-up, whether it was shot in the air or on the ground is told apart by measuring how much the cockpit frame shakes in the image: when the camera is rigidly attached to the plane, the frame barely moves; when it shakes hard, the camera isn't attached, and the cockpit is the ground gimbal. Every shot lists shot size, camera movement, frame roll, bumpiness and who was on board (per production sources), and the 3D below shows the current plane, mount and field of view. The video is 1080×1644, with a short cut of the first sequence only (55 shots) and a per-shot parameter CSV.
+The Spitfire dogfight in Nolan's *Dunkirk* (2017) (three sequences between 0:35 and 0:49 in the film): 112 shots grouped into 8 camera positions by where the camera is mounted: outside the cockpit, shooting through the windscreen (A); a periscope lens reaching into the windscreen position, facing the actor (B1); a gimbaled cockpit on the ground at a clifftop (B2); on the fuselage at the wing root (C, D); over the actor's shoulder from behind (E); on the nose of an Aerostar camera plane, chasing (F); a forward-facing mount on the fighter's fuselage (G). For the same frontal close-up, whether it was shot in the air or on the ground is told apart by measuring how much the cockpit frame shakes in the image: when the camera is rigidly attached to the plane, the frame barely moves; when it shakes hard, the camera isn't attached, and the cockpit is the ground gimbal. Every shot lists shot size, camera movement, frame roll, bumpiness and who was on board (per production sources), and the 3D below shows the current plane, mount and field of view. The video is 1080×1644, with a short cut of the first sequence only (55 shots) and a per-shot parameter CSV. The method from this example later went into [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) as its "vehicle scene in open space" type: instead of inferring shooting passes, camera positions are classified by where the camera is mounted.
 
 <table>
 <tr>
@@ -423,6 +436,20 @@ The on-image annotation is the heart of this skill: YOLOv8 segments people in ev
 </tr>
 </table>
 
+### 🔍 Technique supercut: `film-technique-supercut`
+
+Instead of breaking down one scene, this works across a whole film: find every shot that uses the same shooting or framing technique, mark it on the footage, and cut them into one "AI breakdown · shooting technique" supercut. With Edward Yang's *Yi Yi* (2000, 173 minutes) as the example: shot detection runs over the whole film, one frame per shot goes into contact sheets that are read one by one, and the result is checked against film criticism. Four techniques came out of it: people shot through glass, 19 shots; a frame within a frame, 30; people made small at key moments (wide shots with empty space), 24; the backs of heads, 19. Each shot belongs to one group only, and the first pass always misses some (the first pass found only 17 frames within a frame; reading through again found 30).
+
+Each technique is highlighted differently: glass gets a white outline around the pane; a frame within a frame gets the whole doorway outlined, with the outside slightly darkened; in wide shots the people are covered with an amber patch, with their share of the frame shown; backs of heads get no lines, only the surroundings darkened. In and out points are set automatically from the subtitles and hard cuts, so no line is cut off mid-sentence. The compilation runs 3′38″, 92 shots in four chapters: each chapter plays its first few shots in full, speeds up through quick cuts in the middle, and lands on one last shot played in full; the four counts at the top light up chapter by chapter, and the top right reads "shot X the AI found across the film". It uses only ffmpeg and Python (OpenCV, Pillow, ultralytics), no Blender.
+
+<table>
+<tr>
+<td width="36%"><img src="docs/images/technique-supercut/01-yiyi.gif" alt="Yi Yi, quick cuts in the frame-within-a-frame chapter: every shot has the whole doorway outlined, and the count at top right keeps climbing"></td>
+<td width="32%"><img src="docs/images/technique-supercut/01-yiyi-glass.jpg" alt="Through glass: a white outline around the pane, with a very light blue tint inside"></td>
+<td width="32%"><img src="docs/images/technique-supercut/02-yiyi-longshot.jpg" alt="Wide shot with empty space: the person is covered with an amber patch, and the top right shows they take up only 1.7% of the frame"></td>
+</tr>
+</table>
+
 ---
 
 ## How to use these skills
@@ -479,7 +506,7 @@ From there, the AI first confirms scope, layout and accuracy with you, and gives
 - Multi-shot: [`skills/film-set-multicam/README.md`](skills/film-set-multicam/README.md)
 - Shot-by-shot video: [`skills/film-shot-by-shot-video/README.md`](skills/film-shot-by-shot-video/README.md)
 
-The other 6 skills are a `SKILL.md` only, with the algorithms and parameters written into the text.
+The other 7 skills are a `SKILL.md` only, with the algorithms and parameters written into the text.
 
 ---
 
@@ -495,17 +522,18 @@ The other 6 skills are a `SKILL.md` only, with the algorithms and parameters wri
 │   ├── makeup/                        #   Darkest Hour makeup
 │   ├── long-take/
 │   ├── multishot/
-│   └── shot-video/
+│   ├── shot-video/
+│   └── technique-supercut/            #   Yi Yi technique supercut
 └── skills/
     ├── film-set-longtake/             # Shooting set · long take
     │   ├── SKILL.md                   #   the skill itself
-    │   ├── references/                #   commands and parameters per step, environment, pitfalls
-    │   └── scripts/                   #   scripts to adapt + reference/ (the Breaking News code as run)
+    │   ├── references/                #   commands and parameters per step, environment, pitfalls, in-car long takes
+    │   └── scripts/                   #   scripts to adapt + reference/ (the Breaking News and Children of Men code as run)
     ├── film-set-multicam/             # Shooting set · multi-shot
     │   ├── SKILL.md
     │   ├── README.md                  #   script index
     │   └── scripts/                   #   02_geometry … 07_showcase, grouped by stage
-    ├── film-set-multicam-crew/        # Shooting set · multi-shot + crew (passes, settings, crew blocking)
+    ├── film-set-multicam-crew/        # Shooting set · multi-shot + crew (passes, settings, crew blocking; vehicle scenes)
     │   └── SKILL.md
     ├── film-lighting-breakdown/       # Lighting: breakdown, scene lighting plan
     │   └── SKILL.md
@@ -517,11 +545,13 @@ The other 6 skills are a `SKILL.md` only, with the algorithms and parameters wri
     │   └── SKILL.md
     ├── film-shot-by-shot-breakdown/   # Shot-by-shot report (HTML/PDF)
     │   └── SKILL.md
-    └── film-shot-by-shot-video/       # Shot-by-shot video + notes
-        ├── SKILL.md
-        ├── README.md                  #   script index
-        ├── scripts/                   #   01_device_encode … 08_export_notes + templates/
-        └── examples/possible-love/    #   per-shot analysis, anchors and public notes for Possible Love
+    ├── film-shot-by-shot-video/       # Shot-by-shot video + notes
+    │   ├── SKILL.md
+    │   ├── README.md                  #   script index
+    │   ├── scripts/                   #   01_device_encode … 08_export_notes + templates/
+    │   └── examples/possible-love/    #   per-shot analysis, anchors and public notes for Possible Love
+    └── film-technique-supercut/       # Shot-by-shot: technique supercut video
+        └── SKILL.md
 ```
 
 ---

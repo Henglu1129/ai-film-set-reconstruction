@@ -35,3 +35,16 @@
 | entities_staging.py | 合并、平滑、补洞、去重、朝向规则，以及 drop / path / put / PAIRS 人工补位 |
 | pieces_assemble.py | 组装 bake 片段：逐采样机位、吊臂底座、观察机位、车、人、剧组 |
 | blender_build_example.py | 整个场景的 Blender 构建脚本（楼、立面材质、道具、吊臂、人物绑定与动作、车、灯光、渲染相机） |
+
+## 《人类之子》车内长镜头原样代码（scripts/reference/children_of_men/，参数全部要换）
+| 文件 | 作用 |
+|---|---|
+| camkeys.py | 摄影机关键帧（车坐标系：x 右、y 前、z 上，偏航 0 朝车头），按段落分组；车外段写在停车时的车坐标里 |
+| make_traj.py | 车的世界轨迹：速度曲线、倒车、车外段变道；同时把车坐标机位转成世界机位，输出 traj json |
+| gen_refs.py | GPT-image-2（MuleRouter）批量出参考图，Key 从环境变量 MR_KEY 读 |
+| com_assets.py | Rodin 资产统一尺寸、朝向，放进资产集合 |
+| com_build.py | 整个场景的 Blender 构建：剖开车 + 轨道云台装置 + 车顶剧组 + 操作舱 + 车手舱、人物绑骨和动作、摩托警车袭击者、跟车 TopCam、车外段换正常车和车外摄影师 |
+| com_render.py | timer 逐帧渲染 TopCam，同时记录每帧说明标签锚点的屏幕坐标 |
+| compose.py | 合成 1080×1440：标题、原片、拍摄现场、素材标签、右侧说明标签、小窗、字幕条、剪辑点定格（含静音混音） |
+| splice_freeze.py | 局部返工：解码上一版成片，只替换标题条和定格帧再编码混音 |
+| freeze_stills.py / frame_stills.py | 改样式时先出剪辑点定格静帧或任意帧静帧给用户确认 |

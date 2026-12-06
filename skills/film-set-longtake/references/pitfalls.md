@@ -58,3 +58,12 @@
 - **「Workspace still downloading」**（Mac 端虚拟机还没就绪）→ 先用 list、stage、commit 这几个工具，过一会儿再用 shell。
 - **Mac 断开、Blender MCP「Not connected」** → 提醒用户唤醒电脑、打开 Claude 桌面端和 Blender，先做容器里能做的事。
 - **用户挪了项目文件夹** → 开工先 `get_device_info` + `device_list_dir` 确认路径；Blender 里用 `bpy.data.filepath` 确认打开的是哪个文件。
+
+## 车内 / 载具长镜头【人类之子】
+完整说明见 `vehicle-interior.md`，这里只列最容易再犯的：
+- **NotoSansCJK `.ttc` 不指定 index 用的是日文字形** → `ImageFont.truetype(path, size, index=2)` 才是简体。整片返工过一次。
+- **锚点用「局部偏移」被物体缩放放大，引线落到车外** → 用 bound_box 世界中心。
+- **Rodin 物体是四元数旋转，改欧拉角没反应** → 复制时 `rotation_mode='XYZ'`。
+- **`generate_3d` 报 addon too old** → 窗口场景切回默认 `Scene`；`frame_set` 求值又要求工作场景是窗口场景，用完切回去。
+- **`device_bash` 里放后台的进程调用一结束就被杀** → 从 Blender 用 `Popen(start_new_session=True)` 起。
+- **3D 面板跟原片特写、左右舵搞反、车外段还是剖开的车、车碾过倒地的人** → 都被用户打回过，开工前就按 `vehicle-interior.md` 第 4–6 节做。
