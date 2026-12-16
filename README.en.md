@@ -4,7 +4,7 @@
 
 Give the AI nothing but a finished scene: no storyboards, no set photos. It works backwards to how the scene was shot: where each camera stood and how it moved, where the actors walked, where the light came from, what the cast wore and which props filled the room. Then it rebuilds the set in Blender, "re-shoots" it from the same camera positions, and checks the result against the original frame by frame.
 
-This repo collects 10 reusable Claude skills, grouped by crew department into six categories: shooting set, lighting, costume, art and props, makeup, and shot-by-shot analysis.
+This repo collects 11 reusable skills across six areas of film production and analysis, covering shooting sets, lighting, costume, art and props, makeup, and shot-by-shot analysis.
 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
@@ -18,8 +18,9 @@ This repo collects 10 reusable Claude skills, grouped by crew department into si
 | 📋 **Shot-by-shot · report** | [`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md) | Breaks a whole film into shots: real shot lengths from boundary detection, then shot size, movement, content, dialogue and audiovisual analysis per shot, as an HTML/PDF report | *Farewell My Concubine*, 1,331 shots; *Eddington*, 825 shots; and more |
 | 🎞️ **Shot-by-shot · video** | [`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md) | Turns a scene into a breakdown video: shot size, camera movement, lighting and colour drawn on the footage (person outlines plus leader lines to light sources and dominant colours), with action, performance, sound and analysis below, plus Markdown notes | *Possible Love* (2026), 16′28″, 56 shots |
 | 🔍 **Shot-by-shot · technique supercut** | [`film-technique-supercut`](skills/film-technique-supercut/SKILL.md) | Reads a whole film, finds every shot that uses a given shooting or framing technique, marks it on the footage and cuts them into a supercut | *Yi Yi* (2000), four techniques, 92 shots: through glass 19, frame within a frame 30, dwarfed in the frame 24, backs of heads 19; a 3′38″ compilation |
+| ✂️ **Shot-by-shot · editing** | [`film-editing-breakdown`](skills/film-editing-breakdown/SKILL.md) | Explains how shot length, framing and sound shape what viewers expect. The scene plays above three synchronised displays. | *Kill Bill: Vol. 1* (2003), snow duel, 51 shots and 29 editing lessons |
 
-**Which one to use:** for camera positions and blocking, use the three shooting-set skills (count the cuts first, see below). For light, use the lighting skill. For what people wear and what fills the room, use the costume and props skills. For how a face was built, use the makeup skill. To break a whole film into a shot list first, use the shot-by-shot report; for a breakdown video you can post as is, use the video version; to catalogue the techniques a director keeps returning to across a whole film, use the technique supercut. The report also works as a first step for the other skills, to pick which scene to reconstruct.
+**Which one to use:** for camera positions and blocking, use the three shooting-set skills (count the cuts first, see below). For light, use the lighting skill. For what people wear and what fills the room, use the costume and props skills. For how a face was built, use the makeup skill. To break a whole film into a shot list first, use the shot-by-shot report; for a breakdown video you can post as is, use the video version; to catalogue the techniques a director keeps returning to across a whole film, use the technique supercut. To see how a sequence of cuts builds tension or delays a reveal, use the editing breakdown. The report also works as a first step for the other skills, to pick which scene to reconstruct.
 
 <table>
 <tr>
@@ -32,7 +33,7 @@ This repo collects 10 reusable Claude skills, grouped by crew department into si
 </tr>
 </table>
 
-These projects used Claude alone: it read the footage, wrote the code, ran the computation, and modelled and rendered in Blender through a Blender MCP add-on. The human did two things: asked for things, and pointed out what was wrong.
+The set reconstructions above were made with Claude and Blender MCP. The editing breakdown below was developed in Codex using Node.js and FFmpeg.
 
 **Contents**
 
@@ -369,7 +370,7 @@ The workflow and results of the costume, art-and-props and lighting skills, as 1
 
 ## The other skills: lighting, costume, props, makeup, shot-by-shot
 
-Apart from the shot-by-shot video skill, the skills below are a `SKILL.md` only, with the method, parameters and pitfalls written into the text.
+The shot-by-shot video and editing breakdown skills include scripts. The other entries in this section explain their methods, parameters and pitfalls in `SKILL.md`.
 
 ### 💡 Lighting: `film-lighting-breakdown`
 
@@ -450,6 +451,21 @@ Each technique is highlighted differently: glass gets a white outline around the
 </tr>
 </table>
 
+### ✂️ Editing breakdown · `film-editing-breakdown`
+
+In the snow duel in *Kill Bill: Vol. 1*, a wide shot answers one question and leaves another open. In shot 11, one fighter is standing and the other is down. We immediately know who has the upper hand. In shots 20–21 we can follow their movements, but we have to wait for a close-up to see who was hurt.
+
+The scene plays at its original speed. A filmstrip shows shot lengths, thumbnails compare framing, and waveforms mark sound cues. Each caption points to the shots it explains. At 03:10 the framing row compares shots 28–31, while the sound row covers only 30–31. The active caption turns gold when several are on screen.
+
+The [case study](skills/film-editing-breakdown/references/雪地决斗复盘.md) covers five revisions. Its [example data](skills/film-editing-breakdown/references/snow.json) contains timing and text for 51 shots and 29 lessons. Supply your own footage to render the video. The [production guide](skills/film-editing-breakdown/references/制作手册.md) explains how to edit the captions in Markdown and export a new version.
+
+```text
+/film-editing-breakdown Analyse this scene. Show me a sample frame and explain
+what each edit makes the viewer expect before rendering the full video.
+```
+
+In Codex, copy the full skill folder to `~/.codex/skills/` and invoke `$film-editing-breakdown`. When running the scripts with a Claude Code installation, set `S` in the guide to the installed folder, for example `$HOME/.claude/skills/film-editing-breakdown`.
+
 ---
 
 ## How to use these skills
@@ -461,6 +477,7 @@ Each technique is highlighted differently: glass gets a white outline around the
 - **GPT-image-2** (for the costume, props and makeup skills): the original projects called it through MuleRouter's API, with the key passed only as an environment variable, never written to a file.
 - **Python libraries**: `opencv-python`, `numpy`, `scipy`, `Pillow`, `pycolmap` (SfM); the long-take skill also needs `onnxruntime` (YOLOX) and `mediapipe`; subtitle recognition uses `rapidocr-onnxruntime`.
 - **ffmpeg**: with libass if you want to burn in subtitles.
+- The editing breakdown uses Node.js 20 or later, FFmpeg with ffprobe and `@napi-rs/canvas`. The skill includes Source Han Sans CN and its [font licence](skills/film-editing-breakdown/assets/LICENSE.txt).
 - **Footage**: film files you obtained legally yourself. This repo provides no footage.
 
 ### Install
@@ -505,6 +522,7 @@ From there, the AI first confirms scope, layout and accuracy with you, and gives
 - Long take: [`skills/film-set-longtake/scripts/README.md`](skills/film-set-longtake/scripts/README.md)
 - Multi-shot: [`skills/film-set-multicam/README.md`](skills/film-set-multicam/README.md)
 - Shot-by-shot video: [`skills/film-shot-by-shot-video/README.md`](skills/film-shot-by-shot-video/README.md)
+- [Editing breakdown guide](skills/film-editing-breakdown/references/制作手册.md) (in Chinese) · [Example data](skills/film-editing-breakdown/references/snow.json)
 
 The other 7 skills are a `SKILL.md` only, with the algorithms and parameters written into the text.
 
@@ -550,8 +568,14 @@ The other 7 skills are a `SKILL.md` only, with the algorithms and parameters wri
     │   ├── README.md                  #   script index
     │   ├── scripts/                   #   01_device_encode … 08_export_notes + templates/
     │   └── examples/possible-love/    #   per-shot analysis, anchors and public notes for Possible Love
-    └── film-technique-supercut/       # Shot-by-shot: technique supercut video
-        └── SKILL.md
+    ├── film-technique-supercut/       # Shot-by-shot: technique supercut video
+    │   └── SKILL.md
+    └── film-editing-breakdown/        # Editing breakdown
+        ├── SKILL.md
+        ├── agents/
+        ├── assets/                    # Source Han Sans CN and licence
+        ├── references/                # Guide and snow duel case study
+        └── scripts/                   # Detect cuts, render, revise and verify
 ```
 
 ---

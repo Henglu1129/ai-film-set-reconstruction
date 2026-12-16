@@ -1,0 +1,4 @@
+interface:
+  display_name: "电影剪辑拉片"
+  short_description: "把时长、景别和声音的剪辑选择讲成可复用的技巧，制作原片同步教学视频"
+  default_prompt: "用 $film-editing-breakdown 分析这段戏的剪辑，结合原片说明每个选择给观众带来的效果，制作三栏同步拉片视频和改字表。"

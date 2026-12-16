@@ -4,7 +4,7 @@
 
 只给 AI 一段成片，没有分镜，也没有现场照，让它倒推出这场戏是怎么拍出来的：机位在哪、怎么动，人怎么走，光从哪来，演员穿什么，屋里摆了哪些道具。然后在 Blender 里把现场搭回去，再用同样的机位“重拍”一遍，和原片逐帧对照。
 
-这个仓库收录了 10 个可复用的 Claude skill，按剧组分工分成六类：拍摄现场、灯光、服装、美术道具、化妆、拉片：
+这个仓库收录了 11 个可复用的 skill，分为拍摄现场、灯光、服装、美术道具、化妆和拉片六类。
 
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
@@ -18,8 +18,9 @@
 | 📋 **拉片 · 图文报告** | [`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md) | 整部片逐镜拉片：镜头边界检测得到真实镜头时长，逐镜写景别、运动、内容、台词和视听分析，出 HTML/PDF 报告 | 《霸王别姬》1331 镜、《爱丁顿》825 镜等 |
 | 🎞️ **拉片 · 视频** | [`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md) | 一段戏做成拉片视频：景别、镜头运动、布光、色调直接标在原片画面上（人物轮廓 + 光源/主色指引线），下方是剧情、表演、声音、分析注释，另出拉片笔记 | 《可能的爱》（2026）16分28秒，56 个镜头 |
 | 🔍 **拉片 · 拍摄手法盘点** | [`film-technique-supercut`](skills/film-technique-supercut/SKILL.md) | 通读整部电影，找齐某种拍摄/构图手法的全部镜头，直接标在原片上，剪成盘点视频 | 《一一》（2000）四种手法 92 处：透过玻璃 19、框中框 30、远景留白 24、拍后脑勺 19，合集 3′38″ |
+| ✂️ **拉片 · 剪辑技巧** | [`film-editing-breakdown`](skills/film-editing-breakdown/SKILL.md) | 原片下方同步展示单镜头时长、景别和声画关系，每句话解释一组镜头如何改变观众的感受 | 《杀死比尔》（2003）雪地决斗，51 镜，29 条技巧 |
 
-**怎么选**：想知道“机位和走位”，看拍摄现场三件套（先数剪辑点，见下文）；想知道“光”，用灯光组；想知道“穿什么、摆什么”，用服装组和美术道具组；想知道“这张脸是怎么化出来的”，用化妆组；只想先把整部片拆成镜头表，用拉片图文报告；想发一条能直接看的拉片视频，用视频拉片；想盘点一位导演在整部片里反复用的拍摄手法，用拍摄手法盘点。拉片报告也可以当其他 skill 的第一步，用来挑要还原的段落。
+**怎么选**：想知道“机位和走位”，看拍摄现场三件套（先数剪辑点，见下文）；想知道“光”，用灯光组；想知道“穿什么、摆什么”，用服装组和美术道具组；想知道“这张脸是怎么化出来的”，用化妆组；只想先把整部片拆成镜头表，用拉片图文报告；想发一条能直接看的拉片视频，用视频拉片；想盘点一位导演在整部片里反复用的拍摄手法，用拍摄手法盘点。想知道一组镜头怎样制造紧张感、延迟揭晓结果，用剪辑拉片。拉片报告也可以当其他 skill 的第一步，用来挑要还原的段落。
 
 <table>
 <tr>
@@ -32,7 +33,7 @@
 </tr>
 </table>
 
-这些项目全程只用了 Claude：它读片源、写代码、跑计算，再通过 Blender MCP 插件在 Blender 里建模、渲染。人只做两件事：提要求，挑毛病。
+上面的拍摄现场还原项目用 Claude 和 Blender MCP 完成。下文的剪辑拉片项目用 Codex、Node.js 和 FFmpeg 制作。
 
 **目录**
 
@@ -370,7 +371,7 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 
 ## 其他几个 skill：灯光、服装、道具、化妆、拉片
 
-下面几个 skill（视频拉片除外）目前只有 `SKILL.md`，方法、参数和踩过的坑都写在正文里。
+视频拉片和剪辑拉片都附有脚本。下面其余几个 skill 的方法、参数和踩过的坑都写在 `SKILL.md` 里。
 
 ### 💡 灯光组：`film-lighting-breakdown`
 
@@ -451,6 +452,21 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 </tr>
 </table>
 
+### ✂️ 剪辑拉片 · `film-editing-breakdown`
+
+《杀死比尔》的雪地决斗里，同样切远，为什么一次让观众看清谁占上风，一次又把答案藏了起来？第 11 镜里，两人一站一倒，谁占上风一目了然。到了第 20–21 镜，观众看得清两人的进退，却要等到特写才知道谁受了伤。
+
+上方原片原速播放，下方用胶片表示单镜头时长，用关键帧对照景别，用波形标记声音。每句技巧只配与它有关的镜头。比如暂停在 03:10，景别栏对照第 28–31 镜，声画栏只看第 30–31 镜。几句话同时出现时，当前要读的整句变成金黄色。
+
+这段戏共 51 镜，整理出 29 条技巧。[五版复盘](skills/film-editing-breakdown/references/雪地决斗复盘.md)记录了文案和版式怎么改。[案例数据](skills/film-editing-breakdown/references/snow.json)包含切点、文案和对应镜号。用自己的片源就能按[制作手册](skills/film-editing-breakdown/references/制作手册.md)生成视频和 Markdown 改字表，改完文字再导出。
+
+```text
+/film-editing-breakdown 分析这段戏的剪辑。先出一张样张和整段技巧文案，
+每句话讲清楚这样剪会让观众期待什么、感受到什么。
+```
+
+在 Codex 中，把整个技能目录复制到 `~/.codex/skills/` 后可用 `$film-editing-breakdown` 调用。用 Claude Code 安装时，手册命令中的 `S` 设为实际安装目录，例如 `$HOME/.claude/skills/film-editing-breakdown`。
+
 ---
 
 ## 怎么使用这些 skill
@@ -462,6 +478,7 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 - **GPT-image-2**（服装组、美术道具组、化妆组用）：原项目通过 MuleRouter 的接口调用，密钥只用环境变量传，不写进文件。
 - **Python 库**：`opencv-python`、`numpy`、`scipy`、`Pillow`、`pycolmap`（SfM），长镜头还要 `onnxruntime`（YOLOX）、`mediapipe`，字幕识别用 `rapidocr-onnxruntime`。
 - **ffmpeg**：要烧字幕的话需要带 libass。
+- 剪辑拉片使用 Node.js 20 及以上版本、FFmpeg、ffprobe 和 `@napi-rs/canvas`。技能内附思源黑体和[字体许可](skills/film-editing-breakdown/assets/LICENSE.txt)。
 - **片源**：你自己合法获得的影片文件。本仓库不提供任何片源。
 
 ### 安装
@@ -502,6 +519,7 @@ cp -r skills/film-* ~/.claude/skills/
 - 长镜头：[`skills/film-set-longtake/scripts/README.md`](skills/film-set-longtake/scripts/README.md)
 - 多镜头：[`skills/film-set-multicam/README.md`](skills/film-set-multicam/README.md)
 - 视频拉片：[`skills/film-shot-by-shot-video/README.md`](skills/film-shot-by-shot-video/README.md)
+- [剪辑拉片制作手册](skills/film-editing-breakdown/references/制作手册.md) · [案例数据](skills/film-editing-breakdown/references/snow.json)
 
 其余 7 个 skill 目前只有 `SKILL.md`，算法和参数都写在正文里。
 
@@ -547,8 +565,14 @@ cp -r skills/film-* ~/.claude/skills/
     │   ├── README.md                  #   脚本索引
     │   ├── scripts/                   #   01_device_encode … 08_export_notes + templates/
     │   └── examples/possible-love/    #   《可能的爱》的逐镜分析、锚点和公开版笔记
-    └── film-technique-supercut/       # 拉片：拍摄手法盘点视频
-        └── SKILL.md
+    ├── film-technique-supercut/       # 拉片：拍摄手法盘点视频
+    │   └── SKILL.md
+    └── film-editing-breakdown/        # 拉片 · 剪辑技巧
+        ├── SKILL.md
+        ├── agents/
+        ├── assets/                    # 思源黑体与许可
+        ├── references/                # 制作手册、雪地决斗复盘和数据
+        └── scripts/                   # 切点检测、渲染、改字和复核
 ```
 
 ---
