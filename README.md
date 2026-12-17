@@ -18,7 +18,7 @@
 | 📋 **拉片 · 图文报告** | [`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md) | 整部片逐镜拉片：镜头边界检测得到真实镜头时长，逐镜写景别、运动、内容、台词和视听分析，出 HTML/PDF 报告 | 《霸王别姬》1331 镜、《爱丁顿》825 镜等 |
 | 🎞️ **拉片 · 视频** | [`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md) | 一段戏做成拉片视频：景别、镜头运动、布光、色调直接标在原片画面上（人物轮廓 + 光源/主色指引线），下方是剧情、表演、声音、分析注释，另出拉片笔记 | 《可能的爱》（2026）16分28秒，56 个镜头 |
 | 🔍 **拉片 · 拍摄手法盘点** | [`film-technique-supercut`](skills/film-technique-supercut/SKILL.md) | 通读整部电影，找齐某种拍摄/构图手法的全部镜头，直接标在原片上，剪成盘点视频 | 《一一》（2000）四种手法 92 处：透过玻璃 19、框中框 30、远景留白 24、拍后脑勺 19，合集 3′38″ |
-| ✂️ **拉片 · 剪辑技巧** | [`film-editing-breakdown`](skills/film-editing-breakdown/SKILL.md) | 原片下方同步展示单镜头时长、景别和声画关系，每句话解释一组镜头如何改变观众的感受 | 《杀死比尔》（2003）雪地决斗，51 镜，29 条技巧 |
+| ✂️ **拉片 · 剪辑技巧** | [`film-editing-breakdown`](skills/film-editing-breakdown/SKILL.md) | 原片下方同步展示单镜头时长、景别和声画关系，每句话解释一组镜头如何改变观众的感受 | [《杀死比尔》（2003）雪地决斗，51 镜，29 条技巧](#kill-bill-editing) |
 
 **怎么选**：想知道“机位和走位”，看拍摄现场三件套（先数剪辑点，见下文）；想知道“光”，用灯光组；想知道“穿什么、摆什么”，用服装组和美术道具组；想知道“这张脸是怎么化出来的”，用化妆组；只想先把整部片拆成镜头表，用拉片图文报告；想发一条能直接看的拉片视频，用视频拉片；想盘点一位导演在整部片里反复用的拍摄手法，用拍摄手法盘点。想知道一组镜头怎样制造紧张感、延迟揭晓结果，用剪辑拉片。拉片报告也可以当其他 skill 的第一步，用来挑要还原的段落。
 
@@ -452,11 +452,24 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 </tr>
 </table>
 
+<a name="kill-bill-editing"></a>
+
 ### ✂️ 剪辑拉片 · `film-editing-breakdown`
 
 《杀死比尔》的雪地决斗里，同样切远，为什么一次让观众看清谁占上风，一次又把答案藏了起来？第 11 镜里，两人一站一倒，谁占上风一目了然。到了第 20–21 镜，观众看得清两人的进退，却要等到特写才知道谁受了伤。
 
 上方原片原速播放，下方用胶片表示单镜头时长，用关键帧对照景别，用波形标记声音。每句技巧只配与它有关的镜头。比如暂停在 03:10，景别栏对照第 28–31 镜，声画栏只看第 30–31 镜。几句话同时出现时，当前要读的整句变成金黄色。
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/01-kill-bill-rhythm.gif"><img src="docs/images/editing-breakdown/01-kill-bill-rhythm.gif" width="100%" alt="雪地交锋的 12 秒无声动图。胶片和缩略图随切点逐格亮起，金色解说从声画剪辑转到单镜头时长变化"></a><br><b>第 5–10 镜 · 节奏变化（动图）</b><br>0.96 秒的动作，接 4.80 秒的反应</td>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/02-kill-bill-standoff.jpg"><img src="docs/images/editing-breakdown/02-kill-bill-standoff.jpg" width="100%" alt="新娘侧脸近景。景别栏对照第 28–31 镜，声画栏单独呈现第 30–31 镜的人声与水声"></a><br><b>03:10 · 水声打破沉默</b><br>每响一次，等待就更难熬</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/03-kill-bill-advantage.jpg"><img src="docs/images/editing-breakdown/03-kill-bill-advantage.jpg" width="100%" alt="俯拍雪地庭院的大远景里，白衣御莲站着，黄衣新娘倒在地上"></a><br><b>第 11 镜 · 切远，交代局势</b><br>一站一倒，谁占上风一眼就看清</td>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/04-kill-bill-suspense.jpg"><img src="docs/images/editing-breakdown/04-kill-bill-suspense.jpg" width="100%" alt="两人在雪地中交手，远景保留了两人的步法，把伤情留到特写才揭晓"></a><br><b>第 21 镜 · 切远，留下悬念</b><br>看得清两人的进退，谁受了伤却还不知道</td>
+</tr>
+</table>
 
 这段戏共 51 镜，整理出 29 条技巧。[五版复盘](skills/film-editing-breakdown/references/雪地决斗复盘.md)记录了文案和版式怎么改。[案例数据](skills/film-editing-breakdown/references/snow.json)包含切点、文案和对应镜号。用自己的片源就能按[制作手册](skills/film-editing-breakdown/references/制作手册.md)生成视频和 Markdown 改字表，改完文字再导出。
 

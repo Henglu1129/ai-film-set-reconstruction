@@ -18,7 +18,7 @@ This repo collects 11 reusable skills across six areas of film production and an
 | 📋 **Shot-by-shot · report** | [`film-shot-by-shot-breakdown`](skills/film-shot-by-shot-breakdown/SKILL.md) | Breaks a whole film into shots: real shot lengths from boundary detection, then shot size, movement, content, dialogue and audiovisual analysis per shot, as an HTML/PDF report | *Farewell My Concubine*, 1,331 shots; *Eddington*, 825 shots; and more |
 | 🎞️ **Shot-by-shot · video** | [`film-shot-by-shot-video`](skills/film-shot-by-shot-video/SKILL.md) | Turns a scene into a breakdown video: shot size, camera movement, lighting and colour drawn on the footage (person outlines plus leader lines to light sources and dominant colours), with action, performance, sound and analysis below, plus Markdown notes | *Possible Love* (2026), 16′28″, 56 shots |
 | 🔍 **Shot-by-shot · technique supercut** | [`film-technique-supercut`](skills/film-technique-supercut/SKILL.md) | Reads a whole film, finds every shot that uses a given shooting or framing technique, marks it on the footage and cuts them into a supercut | *Yi Yi* (2000), four techniques, 92 shots: through glass 19, frame within a frame 30, dwarfed in the frame 24, backs of heads 19; a 3′38″ compilation |
-| ✂️ **Shot-by-shot · editing** | [`film-editing-breakdown`](skills/film-editing-breakdown/SKILL.md) | Explains how shot length, framing and sound shape what viewers expect. The scene plays above three synchronised displays. | *Kill Bill: Vol. 1* (2003), snow duel, 51 shots and 29 editing lessons |
+| ✂️ **Shot-by-shot · editing** | [`film-editing-breakdown`](skills/film-editing-breakdown/SKILL.md) | Explains how shot length, framing and sound shape what viewers expect. The scene plays above three synchronised displays. | [*Kill Bill: Vol. 1* (2003), snow duel, 51 shots and 29 editing lessons](#kill-bill-editing) |
 
 **Which one to use:** for camera positions and blocking, use the three shooting-set skills (count the cuts first, see below). For light, use the lighting skill. For what people wear and what fills the room, use the costume and props skills. For how a face was built, use the makeup skill. To break a whole film into a shot list first, use the shot-by-shot report; for a breakdown video you can post as is, use the video version; to catalogue the techniques a director keeps returning to across a whole film, use the technique supercut. To see how a sequence of cuts builds tension or delays a reveal, use the editing breakdown. The report also works as a first step for the other skills, to pick which scene to reconstruct.
 
@@ -451,11 +451,24 @@ Each technique is highlighted differently: glass gets a white outline around the
 </tr>
 </table>
 
+<a name="kill-bill-editing"></a>
+
 ### ✂️ Editing breakdown · `film-editing-breakdown`
 
 In the snow duel in *Kill Bill: Vol. 1*, a wide shot answers one question and leaves another open. In shot 11, one fighter is standing and the other is down. We immediately know who has the upper hand. In shots 20–21 we can follow their movements, but we have to wait for a close-up to see who was hurt.
 
 The scene plays at its original speed. A filmstrip shows shot lengths, thumbnails compare framing, and waveforms mark sound cues. Each caption points to the shots it explains. At 03:10 the framing row compares shots 28–31, while the sound row covers only 30–31. The active caption turns gold when several are on screen.
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/01-kill-bill-rhythm.gif"><img src="docs/images/editing-breakdown/01-kill-bill-rhythm.gif" width="100%" alt="Silent 12-second animation of the snow duel. The filmstrip and thumbnails advance with each cut, then the gold caption shifts from sound to shot length."></a><br><b>Shots 5–10 · Rhythm in motion</b><br>A 0.96-second strike leads into a 4.80-second reaction.</td>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/02-kill-bill-standoff.jpg"><img src="docs/images/editing-breakdown/02-kill-bill-standoff.jpg" width="100%" alt="The Bride in profile. The framing row covers shots 28–31, while the sound row isolates the water and voices in shots 30–31."></a><br><b>03:10 · The sound of waiting</b><br>Each splash breaks the silence between the fighters.</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/03-kill-bill-advantage.jpg"><img src="docs/images/editing-breakdown/03-kill-bill-advantage.jpg" width="100%" alt="A high, wide view of the snowy courtyard shows O-Ren standing and the Bride on the ground."></a><br><b>Shot 11 · The wide shot reveals</b><br>One fighter stands. The other is down.</td>
+<td width="50%" align="center" valign="top"><a href="docs/images/editing-breakdown/04-kill-bill-suspense.jpg"><img src="docs/images/editing-breakdown/04-kill-bill-suspense.jpg" width="100%" alt="The fighters cross blades in a wide shot. We can see their footwork, but the cut to a close-up will reveal who was hurt."></a><br><b>Shot 21 · The wide shot withholds</b><br>We can follow the fight, but who was hit?</td>
+</tr>
+</table>
 
 The [case study](skills/film-editing-breakdown/references/雪地决斗复盘.md) covers five revisions. Its [example data](skills/film-editing-breakdown/references/snow.json) contains timing and text for 51 shots and 29 lessons. Supply your own footage to render the video. The [production guide](skills/film-editing-breakdown/references/制作手册.md) explains how to edit the captions in Markdown and export a new version.
 
