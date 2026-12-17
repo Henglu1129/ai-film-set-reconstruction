@@ -1,0 +1,4 @@
+interface:
+  display_name: "电影空间写实还原"
+  short_description: "从原片镜头推断空间、匹配机位，用 Blender 建模、试渲并验片"
+  default_prompt: "用 $film-space-reconstruction 根据我提供的影片还原这处空间，先核对多视角布局，再做同机位的写实静帧对照。"

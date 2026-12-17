@@ -4,13 +4,14 @@
 
 Give the AI nothing but a finished scene: no storyboards, no set photos. It works backwards to how the scene was shot: where each camera stood and how it moved, where the actors walked, where the light came from, what the cast wore and which props filled the room. Then it rebuilds the set in Blender, "re-shoots" it from the same camera positions, and checks the result against the original frame by frame.
 
-This repo collects 11 reusable skills across six areas of film production and analysis, covering shooting sets, lighting, costume, art and props, makeup, and shot-by-shot analysis.
+This repo collects 12 reusable skills across seven areas of film production and analysis, covering shooting sets, architectural spaces, lighting, costume, art and props, makeup, and shot-by-shot analysis.
 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
 | 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street, or moves around inside a moving car; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Children of Men* (2006), the ambush in the car, stitched from six takes |
 | 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups |
 | 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew; two types: dialogue scenes in an enclosed interior, and vehicle scenes in open space (dogfights, car and boat scenes) | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions (where the camera is mounted, who is on board) |
+| 🏘️ **Architectural spaces** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | Reconstruct buildings and interiors in Blender, match camera angles and check a walkthrough for visual errors | [*My Brilliant Friend*, five locations in Naples](#film-space-reconstruction) |
 | 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | A single shot lit layer by layer from full black, or a whole scene's lighting plan with the stage lit fixture by fixture | *Sicario* (2015), opening raid; needs a set and light positions built with the skills above |
 | 👗 **Costume** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | Counts every outfit the lead wears shot by shot; film still → GPT-image-2 product photo → Rodin 3D; a beat-synced video of 3D turntables and construction cards, plus a costume list | *In the Mood for Love* (2000), Su Li-zhen's 19 cheongsams; *La La Land* (2016), the 41 outfits Mia and Sebastian wear across their meetings |
 | 🪑 **Art and props** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | Lists every costume, prop and set-ageing treatment and builds each in 3D; as each prop appears, a line runs from it in the footage to its 3D card, and every line lights up at the freeze frame | *The Grand Budapest Hotel* (2014), 4 scenes, 75 items |
@@ -368,6 +369,18 @@ The workflow and results of the costume, art-and-props and lighting skills, as 1
 </tr>
 </table>
 
+<a id="film-space-reconstruction"></a>
+
+## 🏘️ Reconstructing film locations in 3D · [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md)
+
+The first and last frames of the square in *My Brilliant Friend* looked fine. At frame 55 of the camera move, a piece of the roof floated above the building on the left. Lowering the upper storey had left the coping at its old height. The lower image shows the same frame after fitting the coping to the roof.
+
+![The same frame before and after correcting the floating roofline](skills/film-space-reconstruction/references/examples/roof.jpg)
+
+Use reverse angles and camera movement to infer the layout. Check depth with a simple 3D model before working on materials, lighting and a walkthrough. With only one view, mark uncertain dimensions as estimates. The [case study in Chinese](skills/film-space-reconstruction/references/naples.md) covers the tunnel, courtyard, square, bar and butcher’s shop.
+
+> Use `$film-space-reconstruction` to rebuild the shop in my footage. Locate the entrance and counter from two angles, check the result against a reverse shot, then render stills from the original camera positions.
+
 ## The other skills: lighting, costume, props, makeup, shot-by-shot
 
 The shot-by-shot video and editing breakdown skills include scripts. The other entries in this section explain their methods, parameters and pitfalls in `SKILL.md`.
@@ -536,6 +549,7 @@ From there, the AI first confirms scope, layout and accuracy with you, and gives
 - Multi-shot: [`skills/film-set-multicam/README.md`](skills/film-set-multicam/README.md)
 - Shot-by-shot video: [`skills/film-shot-by-shot-video/README.md`](skills/film-shot-by-shot-video/README.md)
 - [Editing breakdown guide](skills/film-editing-breakdown/references/制作手册.md) (in Chinese) · [Example data](skills/film-editing-breakdown/references/snow.json)
+- [Location reconstruction tools](skills/film-space-reconstruction/references/tools.md) (in Chinese) for frame selection, Blender landmark projection and PNG sequence checks. Frame selection uses Python with Pillow, FFmpeg and ffprobe.
 
 The other 7 skills are a `SKILL.md` only, with the algorithms and parameters written into the text.
 
@@ -566,6 +580,7 @@ The other 7 skills are a `SKILL.md` only, with the algorithms and parameters wri
     │   └── scripts/                   #   02_geometry … 07_showcase, grouped by stage
     ├── film-set-multicam-crew/        # Shooting set · multi-shot + crew (passes, settings, crew blocking; vehicle scenes)
     │   └── SKILL.md
+    ├── film-space-reconstruction/     # Architectural spaces, camera matching and walkthrough checks
     ├── film-lighting-breakdown/       # Lighting: breakdown, scene lighting plan
     │   └── SKILL.md
     ├── film-costume-reconstruction/   # Costume: the lead's wardrobe in 3D

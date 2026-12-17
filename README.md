@@ -4,13 +4,14 @@
 
 只给 AI 一段成片，没有分镜，也没有现场照，让它倒推出这场戏是怎么拍出来的：机位在哪、怎么动，人怎么走，光从哪来，演员穿什么，屋里摆了哪些道具。然后在 Blender 里把现场搭回去，再用同样的机位“重拍”一遍，和原片逐帧对照。
 
-这个仓库收录了 11 个可复用的 skill，分为拍摄现场、灯光、服装、美术道具、化妆和拉片六类。
+这个仓库收录了 12 个可复用的 skill，分为拍摄现场、建筑空间、灯光、服装、美术道具、化妆和拉片七类。
 
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
 | 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，或在一辆行驶的车里穿梭，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头”；《人类之子》（2006）车内伏击，6 段素材拼成 |
 | 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场；分封闭室内对话戏和开放空间载具戏（空战、车戏、船戏）两型 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄；《敦刻尔克》（2017）空战，112 个镜头 → 8 类机位（摄影机挂在哪、机上有谁） |
+| 🏘️ **建筑空间** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | 用多角度原片推断布局，在 Blender 里还原建筑和室内，匹配机位并检查漫游中的穿帮 | [《我的天才女友》那不勒斯五景](#film-space-reconstruction) |
 | 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头从全黑开始逐层加光；或整段戏的照明方案还原，全景逐盏点灯 | 《边境杀手》（2015）开场突袭戏；需要先用上面的 skill 搭好场景和灯位 |
 | 👗 **服装组** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | 逐镜头核对主角穿过几件衣服，原片截图 → GPT-image-2 产品图 → Rodin 3D，出 3D 转台 + 工艺卡片的卡点视频和服装清单 | 《花样年华》（2000）苏丽珍旗袍 19 件；《爱乐之城》（2016）米娅和塞巴斯蒂安每次见面的 41 套穿搭 |
 | 🪑 **美术道具组** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | 服装、实物道具、墙地面做旧全部列出并做成 3D；每件道具出场时，从原片里的位置拉一根线连到它的 3D 卡片，定格时满屏连线 | 《布达佩斯大饭店》（2014）4 场戏，75 项道具 |
@@ -369,6 +370,18 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 </tr>
 </table>
 
+<a id="film-space-reconstruction"></a>
+
+## 🏘️ 电影空间写实还原 · [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md)
+
+在《我的天才女友》的广场镜头里，第一帧和最后一帧都没问题。镜头移到第 55 帧时，左边楼顶上却飘着一截屋檐。改低楼层后，压顶还留在原来的高度。下图上半是修复前，下半是按实际屋面标高重新定位后的同一帧。
+
+![广场横移时暴露的悬空屋檐，修复前后对照](skills/film-space-reconstruction/references/examples/roof.jpg)
+
+这个技能从正反打和横移镜头推断空间，先用白模核对前后关系，再做材质、光照和漫游。遇到只有一个角度的房间，会标出哪些尺寸仍是推断。[五景复盘](skills/film-space-reconstruction/references/naples.md)记录了隧道、晾衣院、广场、酒吧和肉铺的具体做法。
+
+> 用 `$film-space-reconstruction` 根据我提供的片段还原这间店铺。先用两个角度核对入口和柜台的位置，留一个反打镜头验收，再出同机位写实静帧。
+
 ## 其他几个 skill：灯光、服装、道具、化妆、拉片
 
 视频拉片和剪辑拉片都附有脚本。下面其余几个 skill 的方法、参数和踩过的坑都写在 `SKILL.md` 里。
@@ -533,6 +546,7 @@ cp -r skills/film-* ~/.claude/skills/
 - 多镜头：[`skills/film-set-multicam/README.md`](skills/film-set-multicam/README.md)
 - 视频拉片：[`skills/film-shot-by-shot-video/README.md`](skills/film-shot-by-shot-video/README.md)
 - [剪辑拉片制作手册](skills/film-editing-breakdown/references/制作手册.md) · [案例数据](skills/film-editing-breakdown/references/snow.json)
+- [电影空间还原工具](skills/film-space-reconstruction/references/tools.md)用于原片选帧、Blender 锚点投影和 PNG 帧序列检查。选帧需要 Python、Pillow、FFmpeg 和 ffprobe。
 
 其余 7 个 skill 目前只有 `SKILL.md`，算法和参数都写在正文里。
 
@@ -563,6 +577,7 @@ cp -r skills/film-* ~/.claude/skills/
     │   └── scripts/                   #   02_geometry … 07_showcase，按流程分组
     ├── film-set-multicam-crew/        # 拍摄现场 · 多镜头 + 剧组（轮次、参数、剧组走位；载具戏）
     │   └── SKILL.md
+    ├── film-space-reconstruction/     # 电影空间写实还原、机位匹配与漫游验收
     ├── film-lighting-breakdown/       # 灯光组：布光拆解、照明方案还原
     │   └── SKILL.md
     ├── film-costume-reconstruction/   # 服装组：主角服装 3D 还原
