@@ -12,7 +12,7 @@ This repo collects 12 reusable skills across seven areas of film production and 
 | 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups |
 | 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew; two types: dialogue scenes in an enclosed interior, and vehicle scenes in open space (dogfights, car and boat scenes) | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions (where the camera is mounted, who is on board) |
 | 🏘️ **Architectural spaces** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | Reconstruct buildings and interiors in Blender, match camera angles and check a walkthrough for visual errors | [*My Brilliant Friend*, five locations in Naples](#film-space-reconstruction) |
-| 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | A single shot lit layer by layer from full black, or a whole scene's lighting plan with the stage lit fixture by fixture | *Sicario* (2015), opening raid; needs a set and light positions built with the skills above |
+| 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | Layer a shot, reconstruct a scene or track lighting, blocking and set changes across a filmed stage production | *Sicario* and [*Hamilton* · stage reconstruction](docs/hamilton.md) |
 | 👗 **Costume** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | Counts every outfit the lead wears shot by shot; film still → GPT-image-2 product photo → Rodin 3D; a beat-synced video of 3D turntables and construction cards, plus a costume list | *In the Mood for Love* (2000), Su Li-zhen's 19 cheongsams; *La La Land* (2016), the 41 outfits Mia and Sebastian wear across their meetings |
 | 🪑 **Art and props** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | Lists every costume, prop and set-ageing treatment and builds each in 3D; as each prop appears, a line runs from it in the footage to its 3D card, and every line lights up at the freeze frame | *The Grand Budapest Hotel* (2014), 4 scenes, 75 items |
 | 💄 **Makeup** | [`film-makeup-reconstruction`](skills/film-makeup-reconstruction/SKILL.md) | Researches the production to list prosthetics, wig, glasses and makeup in layers; a 3D head is stripped layer by layer, then made up step by step, with evidence points in the footage linked to the head | *Darkest Hour* (2017), Gary Oldman becoming Churchill, 11 steps |
@@ -387,12 +387,15 @@ The shot-by-shot video and editing breakdown skills include scripts. The other e
 
 ### 💡 Lighting: `film-lighting-breakdown`
 
-Two forms:
+Choose a workflow for a shot, a scene or a stage production.
 
 - **Single-shot lighting breakdown**: a 25–30-second vertical video in four stacked layers: the original, 3D from the same camera and shot size, the set with its fixtures, and the technical data. Starting from full black, lights come on one at a time; each layer is first shown on its own, then wiped before/after, and finally compared with the original.
 - **Whole-scene lighting plan**: the full original sequence + a 3D still for every shot + a wide view of the whole stage lit fixture by fixture, to show how the overall plan lands in each room.
+- **Filmed theatre and musicals.** Keep one stage coordinate system across camera cuts. A shared timeline drives the 3D stage, each performer’s path, the console and the scenery panel. [The *Hamilton* case study](docs/hamilton.md) shows how we corrected a fading floor pattern and a performer who lost contact with a moving staircase. [Workflow and frame checks](skills/film-lighting-breakdown/references/stage.md) (Chinese).
 
-It needs a 3D set and light positions for the scene already, usually built first with the three shooting-set skills, with light positions taken as far as possible from the cinematographer's published lighting diagrams or interviews.
+For the two film workflows, start with a 3D set and light positions. Use the set reconstruction skills to build the scene and consult published lighting plans or cinematographer interviews where available.
+
+![Hamilton reconstruction showing Burr jumping as the tablecloth is pulled away](docs/images/hamilton/tablecloth.gif)
 
 ### 👗 Costume: `film-costume-reconstruction`
 
@@ -581,7 +584,7 @@ The other 7 skills are a `SKILL.md` only, with the algorithms and parameters wri
     ├── film-set-multicam-crew/        # Shooting set · multi-shot + crew (passes, settings, crew blocking; vehicle scenes)
     │   └── SKILL.md
     ├── film-space-reconstruction/     # Architectural spaces, camera matching and walkthrough checks
-    ├── film-lighting-breakdown/       # Lighting: breakdown, scene lighting plan
+    ├── film-lighting-breakdown/       # Lighting, scene plans and stage reconstruction
     │   └── SKILL.md
     ├── film-costume-reconstruction/   # Costume: the lead's wardrobe in 3D
     │   └── SKILL.md

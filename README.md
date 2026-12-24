@@ -12,7 +12,7 @@
 | 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场；分封闭室内对话戏和开放空间载具戏（空战、车戏、船戏）两型 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄；《敦刻尔克》（2017）空战，112 个镜头 → 8 类机位（摄影机挂在哪、机上有谁） |
 | 🏘️ **建筑空间** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | 用多角度原片推断布局，在 Blender 里还原建筑和室内，匹配机位并检查漫游中的穿帮 | [《我的天才女友》那不勒斯五景](#film-space-reconstruction) |
-| 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头从全黑开始逐层加光；或整段戏的照明方案还原，全景逐盏点灯 | 《边境杀手》（2015）开场突袭戏；需要先用上面的 skill 搭好场景和灯位 |
+| 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头逐层布光、整段戏照明方案，以及舞台剧与音乐剧的灯光、调度和置景还原 | 《边境杀手》开场突袭戏、[《汉密尔顿》全剧还原与校正](docs/hamilton.md) |
 | 👗 **服装组** | [`film-costume-reconstruction`](skills/film-costume-reconstruction/SKILL.md) | 逐镜头核对主角穿过几件衣服，原片截图 → GPT-image-2 产品图 → Rodin 3D，出 3D 转台 + 工艺卡片的卡点视频和服装清单 | 《花样年华》（2000）苏丽珍旗袍 19 件；《爱乐之城》（2016）米娅和塞巴斯蒂安每次见面的 41 套穿搭 |
 | 🪑 **美术道具组** | [`film-props-reconstruction`](skills/film-props-reconstruction/SKILL.md) | 服装、实物道具、墙地面做旧全部列出并做成 3D；每件道具出场时，从原片里的位置拉一根线连到它的 3D 卡片，定格时满屏连线 | 《布达佩斯大饭店》（2014）4 场戏，75 项道具 |
 | 💄 **化妆组** | [`film-makeup-reconstruction`](skills/film-makeup-reconstruction/SKILL.md) | 查幕后资料列出假体、发套、眼镜和彩妆的分层清单，3D 头模先逐层卸妆、再逐层上妆，每一步把原片里的证据点连到头模上 | 《至暗时刻》（2017）加里·奥德曼变成丘吉尔，11 步 |
@@ -388,12 +388,15 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 
 ### 💡 灯光组：`film-lighting-breakdown`
 
-两种形式：
+可按单镜头、整段戏或整场演出选择流程。
 
 - **单镜头布光拆解**：竖版 25–30 秒，从上到下四层：原片、同机位同景别的 3D、带灯具的拍摄现场、技术参数。从全黑开始，一道光一道光加上去，每层先“单独看这一层”，再前后划屏对比，最后和原片对照。
 - **整段戏照明方案还原**：整段原片 + 每个镜头一张 3D 静帧 + 整个棚的全景逐盏点灯，看清“整体方案怎么落到每个房间”。
+- **舞台剧与音乐剧官摄还原**。官摄不断切换机位，模型保持观众视角。让换光、演员在场动线和道具进退共用时间表。看[《汉密尔顿》两段动图与三组校正对照](docs/hamilton.md)，了解倒带时光纹为什么突然变暗，以及如何让华盛顿的脚跟着活动梯走。另见[操作流程与逐帧检查](skills/film-lighting-breakdown/references/stage.md)。
 
-前提是已经有这场戏的 3D 场景和灯位，通常先用拍摄现场三件套搭好，灯位尽量来自摄影师公开的布光图或访谈。
+前两种电影模式使用已有的 3D 场景和灯位，通常先用拍摄现场三件套搭好，灯位尽量来自摄影师公开的布光图或访谈。
+
+![伯尔起跳、红桌布抽离和落地的舞台还原](docs/images/hamilton/tablecloth.gif)
 
 ### 👗 服装组：`film-costume-reconstruction`
 
@@ -578,7 +581,7 @@ cp -r skills/film-* ~/.claude/skills/
     ├── film-set-multicam-crew/        # 拍摄现场 · 多镜头 + 剧组（轮次、参数、剧组走位；载具戏）
     │   └── SKILL.md
     ├── film-space-reconstruction/     # 电影空间写实还原、机位匹配与漫游验收
-    ├── film-lighting-breakdown/       # 灯光组：布光拆解、照明方案还原
+    ├── film-lighting-breakdown/       # 灯光组 · 电影布光与舞台还原
     │   └── SKILL.md
     ├── film-costume-reconstruction/   # 服装组：主角服装 3D 还原
     │   └── SKILL.md
