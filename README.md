@@ -9,7 +9,7 @@
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
 | 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，或在一辆行驶的车里穿梭，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头”；《人类之子》（2006）车内伏击，6 段素材拼成 |
-| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 把剪碎的镜头拼回一个房间，画出全部机位和灯位 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位 |
+| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 在同一空间还原机位与灯位，联动显示取景光锥和多路 3D 监看 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位，以及《光荣之路》（1957）战壕冲锋，11 镜、6 路模拟监看 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场；分封闭室内对话戏和开放空间载具戏（空战、车戏、船戏）两型 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄；《敦刻尔克》（2017）空战，112 个镜头 → 8 类机位（摄影机挂在哪、机上有谁） |
 | 🏘️ **建筑空间** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | 用多角度原片推断布局，在 Blender 里还原建筑和室内，匹配机位并检查漫游中的穿帮 | [《我的天才女友》那不勒斯五景](#film-space-reconstruction) |
 | 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头逐层布光、整段戏照明方案，以及舞台剧与音乐剧的灯光、调度和置景还原 | 《边境杀手》开场突袭戏、[《汉密尔顿》全剧还原与校正](docs/hamilton.md) |
@@ -300,6 +300,20 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 <td width="36%"><img src="docs/images/multishot/12-dunkirk.gif" alt="《敦刻尔克》：每切一个镜头，下方 3D 就换成对应的飞机、挂点和取景范围"></td>
 <td width="32%"><img src="docs/images/multishot/12-dunkirk-periscope.jpg" alt="B1 类机位：潜望镜头伸到风挡位置，正对演员拍近景"></td>
 <td width="32%"><img src="docs/images/multishot/13-dunkirk-ground.jpg" alt="B2 类机位：座舱架在悬崖边的万向平台上，摄影机在独立三脚架上"></td>
+</tr>
+</table>
+
+### 《光荣之路》（1957）战壕冲锋的六路监看
+
+怎么分清切机和变焦？看金框。左图从第 5 镜切到第 6 镜，高亮从 E 机跳到 A 机。右图始终是 B 机，模拟焦距从 75 mm 拉到 35 mm，取景范围变宽，更多铁丝网和士兵进入画面。
+
+这段戏共 11 镜。[六路监看](skills/film-set-multicam/references/multiview.md)取自同一座三维片场，每台摄影机同时决定自己的监看画面和取景框四角。六路画面展示的是一种拍摄方案，仅凭成片无法确定现场有几台摄影机同时开机。
+
+<table>
+<tr><th width="50%">切机 · E 机切到 A 机</th><th width="50%">变焦 · B 机从 75 mm 拉到 35 mm</th></tr>
+<tr>
+<td><img width="100%" src="docs/images/multishot/paths-cut.gif" alt="切机 · E 机切到 A 机"></td>
+<td><img width="100%" src="docs/images/multishot/paths-zoom.gif" alt="变焦 · B 机从 75 mm 拉到 35 mm"></td>
 </tr>
 </table>
 

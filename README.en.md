@@ -9,7 +9,7 @@ This repo collects 12 reusable skills across seven areas of film production and 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
 | 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street, or moves around inside a moving car; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Children of Men* (2006), the ambush in the car, stitched from six takes |
-| 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Puts an edited scene's shots back into one room and maps every camera and light | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups |
+| 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Maps cameras and lights in a shared space and links each field of view to a simulated 3D feed | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups, plus *Paths of Glory* (1957), 11 shots and six simulated views |
 | 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew; two types: dialogue scenes in an enclosed interior, and vehicle scenes in open space (dogfights, car and boat scenes) | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions (where the camera is mounted, who is on board) |
 | 🏘️ **Architectural spaces** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | Reconstruct buildings and interiors in Blender, match camera angles and check a walkthrough for visual errors | [*My Brilliant Friend*, five locations in Naples](#film-space-reconstruction) |
 | 💡 **Lighting** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | Layer a shot, reconstruct a scene or track lighting, blocking and set changes across a filmed stage production | *Sicario* and [*Hamilton* · stage reconstruction](docs/hamilton.md) |
@@ -299,6 +299,20 @@ The Spitfire dogfight in Nolan's *Dunkirk* (2017) (three sequences between 0:35 
 <td width="36%"><img src="docs/images/multishot/12-dunkirk.gif" alt="Dunkirk: at every cut, the 3D below switches to the matching plane, mount and field of view"></td>
 <td width="32%"><img src="docs/images/multishot/12-dunkirk-periscope.jpg" alt="Position B1: a periscope lens in the windscreen position, a close-up facing the actor"></td>
 <td width="32%"><img src="docs/images/multishot/13-dunkirk-ground.jpg" alt="Position B2: the cockpit on a clifftop gimbal, the camera on its own tripod"></td>
+</tr>
+</table>
+
+### Six views of the trench assault in *Paths of Glory* (1957)
+
+How can you tell a cut from a zoom? Watch the gold outline. In the first loop the edit switches from E to A as the soldiers advance. In the second, B stays selected. Its simulated lens widens from 75 mm to 35 mm, bringing more of the wire and the surrounding soldiers into view.
+
+Both loops show [the same 3D set from six angles](skills/film-set-multicam/references/multiview.md). Each camera drives its own monitor and the four lines that outline its view. The reconstruction spans 11 shots. The six feeds illustrate possible coverage. The film alone cannot establish how many cameras ran together.
+
+<table>
+<tr><th width="50%">Cut from E to A</th><th width="50%">Zoom out on B, 75 mm to 35 mm</th></tr>
+<tr>
+<td><img width="100%" src="docs/images/multishot/paths-cut.gif" alt="Cut from E to A"></td>
+<td><img width="100%" src="docs/images/multishot/paths-zoom.gif" alt="Zoom out on B, 75 mm to 35 mm"></td>
 </tr>
 </table>
 
