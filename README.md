@@ -9,7 +9,7 @@
 | 类别 | Skill | 一句话 | 案例 |
 |---|---|---|---|
 | 🎥 **拍摄现场 · 长镜头** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | 一台摄影机走完一条街，或在一辆行驶的车里穿梭，逐帧还原它的运动轨迹 | 《大事件》（2004）开场一镜到底，6′47″；《爱乐之城》（2016）开场高速路，三条素材拼成的“长镜头”；《人类之子》（2006）车内伏击，6 段素材拼成 |
-| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 在同一空间还原机位与灯位，联动显示取景光锥和多路 3D 监看 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位，以及《光荣之路》（1957）战壕冲锋，11 镜、6 路模拟监看 |
+| 🎬 **拍摄现场 · 多镜头** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | 在同一空间还原机位与灯位，联动显示取景光锥和多路 3D 监看 | 《周处除三害》（2023）灵修堂，138 个镜头；《让子弹飞》（2010）鸿门宴，308 个镜头；《奥德赛》（2026）大厅复仇，310 个镜头 → 34 个机位，《光荣之路》（1957）战壕冲锋，11 镜、6 路模拟监看，以及《小丑》（2019）默里秀，79 镜、22 种布置、7 路推演 |
 | 🎞️ **拍摄现场 · 多镜头 + 剧组** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | 在机位之外，再推出分几轮拍、每个镜头的摄影参数，搭出有演员走位和剧组的完整现场；分封闭室内对话戏和开放空间载具戏（空战、车戏、船戏）两型 | 《婚姻故事》（2019）公寓争吵戏，147 个镜头 → 30 个机位、14 轮拍摄；《敦刻尔克》（2017）空战，112 个镜头 → 8 类机位（摄影机挂在哪、机上有谁） |
 | 🏘️ **建筑空间** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | 用多角度原片推断布局，在 Blender 里还原建筑和室内，匹配机位并检查漫游中的穿帮 | [《我的天才女友》那不勒斯五景](#film-space-reconstruction) |
 | 💡 **灯光组** | [`film-lighting-breakdown`](skills/film-lighting-breakdown/SKILL.md) | 单镜头逐层布光、整段戏照明方案，以及舞台剧与音乐剧的灯光、调度和置景还原 | 《边境杀手》开场突袭戏、[《汉密尔顿》全剧还原与校正](docs/hamilton.md) |
@@ -302,6 +302,22 @@ AI 还查到了协拍资料：这里是台北旧士林分局的礼堂实景，�
 <td width="32%"><img src="docs/images/multishot/13-dunkirk-ground.jpg" alt="B2 类机位：座舱架在悬崖边的万向平台上，摄影机在独立三脚架上"></td>
 </tr>
 </table>
+
+### 《小丑》（2019）默里秀，谁在拍谁？
+
+同一张沙发，同一张主持桌，为什么看起来有时像在看电视，有时又像坐在两人之间？左图看紫色编号，节目画面在三台演播室摄影机之间切换。右图看光柱从哪一侧出发，黄色 A1 朝向亚瑟，粉色 B1 反打默里。
+
+<table>
+<tr><th width="50%">节目机 · TV2 → TV3 → TV1</th><th width="50%">电影机 · A1 → B1 → A1</th></tr>
+<tr>
+<td><img width="100%" src="docs/images/multishot/joker-broadcast.gif" alt="紫色取景光柱在三台演播室摄影机之间切换"></td>
+<td><img width="100%" src="docs/images/multishot/joker-reverse.gif" alt="黄、粉两组电影机从舞台两侧交替拍摄谈话双方"></td>
+</tr>
+</table>
+
+这段 79 镜的重建用 7 路摄影机模拟 22 种布置。机位与参数根据成片推演，现场同时开机数量未知。
+
+[观看英文横屏版 · 7:38](https://youtu.be/QCBVuwNKw5k) · [平拍、俯拍和长焦图解](docs/joker.md) · [制作复盘与验收清单](skills/film-set-multicam/references/joker.md)
 
 ### 《光荣之路》（1957）战壕冲锋的六路监看
 
