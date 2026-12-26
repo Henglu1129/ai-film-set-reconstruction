@@ -8,7 +8,7 @@ This repo collects 12 reusable skills across seven areas of film production and 
 
 | Category | Skill | In one line | Examples |
 |---|---|---|---|
-| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | One camera travels down a whole street, or moves around inside a moving car; its path is reconstructed frame by frame | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Children of Men* (2006), the ambush in the car, stitched from six takes |
+| 🎥 **Shooting set · long take** | [`film-set-longtake`](skills/film-set-longtake/SKILL.md) | Track the cast and camera crew frame by frame, including hidden cuts and in-car rigs | *Breaking News* (2004), opening one-take, 6′47″; *La La Land* (2016), the freeway opening, a "long take" stitched from three; *Children of Men* (2006), the ambush in the car, stitched from six takes, and [the four hidden cuts in *Sinners* (2025)](docs/sinners.en.md) |
 | 🎬 **Shooting set · multi-shot** | [`film-set-multicam`](skills/film-set-multicam/SKILL.md) | Maps cameras and lights in a shared space and links each field of view to a simulated 3D feed | *The Pig, the Snake and the Pigeon* (2023), cult hall, 138 shots; *Let the Bullets Fly* (2010), banquet, 308 shots; *The Odyssey* (2026), hall massacre, 310 shots → 34 setups, *Paths of Glory* (1957), 11 shots and six simulated views, and *Joker* (2019), talk show, 79 shots across 22 setups and seven simulated cameras |
 | 🎞️ **Shooting set · multi-shot + crew** | [`film-set-multicam-crew`](skills/film-set-multicam-crew/SKILL.md) | Beyond camera positions, infers the shooting passes and per-shot camera settings, and builds the full set with actor blocking and crew; two types: dialogue scenes in an enclosed interior, and vehicle scenes in open space (dogfights, car and boat scenes) | *Marriage Story* (2019), apartment argument, 147 shots → 30 setups, 14 passes; *Dunkirk* (2017), the dogfight, 112 shots → 8 camera positions (where the camera is mounted, who is on board) |
 | 🏘️ **Architectural spaces** | [`film-space-reconstruction`](skills/film-space-reconstruction/SKILL.md) | Reconstruct buildings and interiors in Blender, match camera angles and check a walkthrough for visual errors | [*My Brilliant Friend*, five locations in Naples](#film-space-reconstruction) |
@@ -54,14 +54,14 @@ The set reconstructions above were made with Claude and Blender MCP. The editing
 
 The two approaches answer different questions.
 
-- **Long take** asks: **where is the camera in every frame, and how does it move?** The result is one continuous camera path, with every person placed back along their original blocking.
+- **Long take** asks: **where is the camera in every frame, and how does it move?** Reconstruct the cast, operator and rig together. Where a cut is hidden, solve each take separately and match the screen motion across the join.
 - **Multi-shot** asks: **which camera shot each cut, and how were the cameras and lights laid out?** The result is a fixed top-down plan of the set; whichever shot is playing, its camera lights up on the plan.
 
 ### How to choose
 
 **Count the cuts first.**
 
-- One shot runs a minute or two or more, with the camera moving throughout → long-take reconstruction.
+- A continuous-looking camera move, even one that hides several cuts inside a single room → long-take reconstruction.
 - Many short shots cut back and forth, but always in the same space → multi-shot reconstruction.
 - A scene with both, such as an ensemble scene with a long take in the middle → draw the whole scene's plan with the multi-shot approach, then run the long-take pipeline on that one shot.
 
@@ -188,6 +188,16 @@ The ambush in *Children of Men* (2006) (26:14.92–30:22.71 in the source, 247.8
 <td width="32%"><img src="docs/images/long-take/12-children-of-men-cut.jpg" alt="The first hidden cut: the camera whips past dark clothing, a few frames go dark and blurred, and the second take is joined there"></td>
 </tr>
 </table>
+
+### A fourth example · How *Sinners* hides four cuts in the juke joint
+
+Watch the post with two lamps at the edge of the dance floor. It briefly blocks the dancers. When they come back into view, the camera is still moving in the same direction, but the film has slipped from the second Steadicam take into the third.
+
+![The post masks a cut. The reconstruction pauses for three seconds while the route and overhead blocking stay visible.](docs/images/long-take/sinners-hidden-cut.gif)
+
+The reconstruction tracks 102 characters in the room alongside the operator and rig. Watch the operator turn in the upper right, find the same spot on the floor plan at left, then look to the lower right to see how the dancers make space. At each hidden cut, the upper right switches to a before-and-after comparison for three seconds.
+
+[Operator GIF, four cut diagrams and both layouts](docs/sinners.en.md) · [Blocking and clearance checks (Chinese)](skills/film-set-longtake/references/ensemble-blocking.md) · [Layouts and timing (Chinese)](skills/film-set-longtake/references/hidden-cut-layout.md)
 
 ---
 
@@ -605,7 +615,7 @@ The other 7 skills are a `SKILL.md` only, with the algorithms and parameters wri
 └── skills/
     ├── film-set-longtake/             # Shooting set · long take
     │   ├── SKILL.md                   #   the skill itself
-    │   ├── references/                #   commands and parameters per step, environment, pitfalls, in-car long takes
+    │   ├── references/                #   commands, spatial continuity, ensemble blocking, in-car rigs and four-panel layouts
     │   └── scripts/                   #   scripts to adapt + reference/ (the Breaking News and Children of Men code as run)
     ├── film-set-multicam/             # Shooting set · multi-shot
     │   ├── SKILL.md

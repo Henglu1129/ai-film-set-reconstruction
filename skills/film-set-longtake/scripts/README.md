@@ -14,12 +14,17 @@
 | wire_check.py | 3e | 关键物体线框投影到原片帧上，快速检查机位对位 |
 | tracklets.py | 5 | 图像空间的人物短轨迹（宁断不串） |
 | dsj_rig.py | 5 | Rodin 人物网格自动绑骨架、蒙皮，MediaPipe 驱动姿态（在 Blender 里 import） |
-| blender_qa_render.py | 6 | 用原片机位渲染验收帧（处理车内显示切换、恢复场景设置） |
+| [blocking_audit.py](blocking_audit.py) | 5–6 | [逐帧名单与扫掠检查](../references/ensemble-blocking.md)，筛出人、器材和静态布景的候选冲突。支持 --self-test |
+| longtake_geometry.py | 6 | 真实内参反投影四角，生成锥面拓扑，检查投影、镜筒和左右速度。可用 --self-test |
+| blender_qa_render.py | 6 | 用原片机位按秒和精确反馈帧渲染（支持车内切换回调并恢复场景设置） |
 | compare_pdf.py | 6 | 「原片｜渲染」审片 PDF，每页 8 组，可以附上本轮修改说明 |
+| [longtake_delivery.py](longtake_delivery.py) | 8 | [四窗尺寸、定格时间表与卡片](../references/hidden-cut-layout.md)，生成时间映射用标准库，图像合成用 Pillow。支持 --self-test |
 | blender_bg_render.py | 7 | 在用户开着的 Blender 里用 timer 后台逐帧渲染，可断点续渲，完成后写 _DONE |
 | make_captions.py | 8 | 段落字幕卡（标题 + 剧情一句 + 镜头一句）+ times.json |
 | compose_part.sh | 8 | 分段合成 1080×1488 成片（上：拍摄现场 / 中：原片 / 下：字幕条） |
 | showcase_cards.py | 9 | 1080×1440 展示卡片的版式工具（card / paste / chip / footer） |
+
+> 跨片复用请先读 [连续空间与走位](../references/continuity.md)。历史例子中的橙色线框、固定画幅和字幕版式不作默认值。
 
 ## 《大事件》原样代码（scripts/reference/，参数全部要换）
 | 文件 | 作用 |
@@ -48,3 +53,9 @@
 | compose.py | 合成 1080×1440：标题、原片、拍摄现场、素材标签、右侧说明标签、小窗、字幕条、剪辑点定格（含静音混音） |
 | splice_freeze.py | 局部返工：解码上一版成片，只替换标题条和定格帧再编码混音 |
 | freeze_stills.py / frame_stills.py | 改样式时先出剪辑点定格静帧或任意帧静帧给用户确认 |
+
+### 同机位脚本参数
+
+在 Blender 中先把场景帧率与片段对应，设置 CHK_FilmCam 和去黑边后的画幅。给 `blender_qa_render.py` 的执行环境传入 `FILM_QA_DIR`（新建审片目录）。`FILM_QA_FIRST` 指定片段第 0 帧所在的场景帧，默认 scene.frame_start。`FILM_QA_EXTRA` 接收零基片段帧数组或 range，追加到定帧率逐秒样本。需要显式映射时，`FILM_QA_FRAMES` 替换默认取样表，先把片段对齐到连续的场景帧。用 `FILM_QA_SIZE=(宽, 高)` 设置有效画幅，`FILM_QA_HIDE` 指定教学物体名称前缀，`FILM_QA_PREPARE(f, cam)` 可切换车内外壳的 hide_render。沿用大事件车内场景时可指定 FILM_QA_CAR=("CAR_blue","CAR_blue_int")，其他场景按座舱轮廓自定。脚本结束后恢复原相机、帧、输出设置与隐藏状态。
+
+`compare_pdf.py` 需要 FFmpeg、ffprobe 和 Pillow。使用已裁好且与机位逐帧同步的片段；T0 为第一帧的原片秒数，notes.json 按零基片段帧号标注。没有系统中文字体时设置 FILM_QA_FONT。长区间逐帧检查优先用同步视频，PDF 用于逐秒及选定反馈帧。
